@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #f2f4f7;
+  --surface: #ffffff;
+  --ink: #14182b;
+  --muted: #5a6075;
+  --line: #c8cdd8;
+  --accent: #2336b8;
+  --ok: #1b6b3a;
+  --warn: #8a5300;
+  --error: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #12141c;
+    --surface: #1a1d28;
+    --ink: #e8eaf2;
+    --muted: #9aa0b4;
+    --line: #323749;
+    --accent: #8ea2ff;
+    --ok: #7bd89b;
+    --warn: #f4c95d;
+  }
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button,
+select,
+textarea,
+input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]) {
+  min-height: 44px;
+}
+
+nav a {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+}
+
+.checkerboard {
+  background-color: var(--surface);
+  background-image: conic-gradient(var(--line) 25%, transparent 0 50%, var(--line) 0 75%, transparent 0);
+  background-size: 16px 16px;
+}
