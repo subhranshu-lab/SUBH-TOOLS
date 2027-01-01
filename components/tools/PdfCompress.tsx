@@ -133,11 +133,11 @@ export default function PdfCompress({
 
   const controls = (
     <>
-      <p className="border border-line bg-surface px-3 py-2 text-sm">
+      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
         Your files never leave your device. PDFs are processed in this browser.
       </p>
 
-      <label className="flex min-h-24 cursor-pointer flex-col justify-center border border-dashed border-line bg-surface px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
+      <label className="flex min-h-24 cursor-pointer flex-col justify-center rounded-[20px] border border-dashed border-line bg-surface px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
         <span className="font-medium">
           {isReadingFile ? "Reading PDF..." : "Choose a PDF"}
         </span>
@@ -156,7 +156,7 @@ export default function PdfCompress({
       {file && (
         <div className="border-y border-line py-3">
           <p className="break-all font-medium">{file.name}</p>
-          <p className="mt-1 font-mono text-xs text-muted">
+          <p className="mt-1 text-[13px] text-muted">
             {formatFileSize(file.size)}
             {pageCount !== null && ` · ${pageCount} pages`}
           </p>
@@ -164,12 +164,12 @@ export default function PdfCompress({
       )}
 
       {isOverSizeLimit && (
-        <p role="alert" className="border border-error p-3 text-sm text-error">
+        <p role="alert" className="rounded-xl border border-error bg-error-bg p-3 text-sm text-error">
           This PDF is over 30 MB. Choose a smaller file.
         </p>
       )}
       {isOverPageLimit && (
-        <p role="alert" className="border border-error p-3 text-sm text-error">
+        <p role="alert" className="rounded-xl border border-error bg-error-bg p-3 text-sm text-error">
           This PDF has over 50 pages. Choose a shorter PDF.
         </p>
       )}
@@ -185,7 +185,7 @@ export default function PdfCompress({
       )}
 
       <div>
-        <p className="mb-2 font-mono text-xs uppercase tracking-wide text-muted">
+        <p className="mb-2 text-[13px] font-medium text-muted">
           Target size
         </p>
         <div className="mb-3 flex flex-wrap gap-2">
@@ -207,7 +207,7 @@ export default function PdfCompress({
           ))}
         </div>
         <label className="block max-w-xs">
-          <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+          <span className="mb-1 block text-[13px] font-medium text-muted">
             Target KB
           </span>
           <input
@@ -217,20 +217,20 @@ export default function PdfCompress({
             value={targetKB}
             onChange={(event) => setTargetKB(event.target.value)}
             disabled={isCompressing}
-            className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink disabled:opacity-50"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink disabled:opacity-50"
           />
         </label>
       </div>
 
       <label className="block max-w-xs">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Minimum JPEG quality
         </span>
         <select
           value={qualityFloor}
           onChange={(event) => setQualityFloor(Number(event.target.value))}
           disabled={isCompressing}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink disabled:opacity-50"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink disabled:opacity-50"
         >
           {qualityFloors.map(({ value, label }) => (
             <option key={value} value={value}>
@@ -258,7 +258,7 @@ export default function PdfCompress({
           isReadingFile ||
           isCompressing
         }
-        className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
+        className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
       >
         {isCompressing ? "Compressing..." : "Compress PDF"}
       </button>
@@ -267,27 +267,27 @@ export default function PdfCompress({
 
   const resultPanel = (
     <>
-      <div className="min-h-40 border border-line bg-surface p-4">
+      <div className="min-h-40 rounded-2xl border border-line bg-surface p-4">
         {result ? (
           <>
-            <h2 className="font-heading text-lg font-semibold">
+            <h2 className="font-heading tracking-tight text-xl font-medium">
               Compressed PDF
             </h2>
             <dl className="mt-3 space-y-2 text-sm">
               <div>
-                <dt className="font-mono text-xs uppercase text-muted">
+                <dt className="text-[13px] font-medium text-muted">
                   File size
                 </dt>
                 <dd>{formatFileSize(result.blob.size)}</dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase text-muted">
+                <dt className="text-[13px] font-medium text-muted">
                   Pages
                 </dt>
                 <dd>{result.pageCount}</dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase text-muted">
+                <dt className="text-[13px] font-medium text-muted">
                   Render quality
                 </dt>
                 <dd>
@@ -306,7 +306,7 @@ export default function PdfCompress({
 
       {isCompressing && progress && (
         <div>
-          <p className="mb-2 font-mono text-xs text-muted">
+          <p className="mb-2 text-[13px] text-muted">
             Pass {progress.pass} of {progress.passCount} · Page {progress.page}{" "}
             of {progress.pageCount}
           </p>
@@ -323,8 +323,8 @@ export default function PdfCompress({
         <>
           <p
             role="status"
-            className={`w-fit border-[1.5px] px-3 py-1 font-mono text-xs uppercase ${
-              result.fits ? "border-ok text-ok" : "border-error text-error"
+            className={`w-fit rounded-full px-3 py-1 text-[13px] font-semibold ${
+              result.fits ? "bg-ok-bg text-ok" : "bg-error-bg text-error"
             }`}
           >
             {result.fits ? `Fits ${targetValue} KB` : "Too large"}
@@ -338,7 +338,7 @@ export default function PdfCompress({
           <button
             type="button"
             onClick={downloadCompressed}
-            className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90"
+            className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90"
           >
             Download compressed.pdf
           </button>

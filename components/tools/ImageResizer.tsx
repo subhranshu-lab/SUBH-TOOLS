@@ -345,12 +345,12 @@ function ImageResizer({
         : "Resize signature";
   const controls = (
     <>
-      <p className="border border-line bg-surface px-3 py-2 text-sm">
+      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
         Your files never leave your device. Images are processed in this browser.
       </p>
 
       <div>
-        <p className="mb-2 font-mono text-xs uppercase tracking-wide text-muted">
+        <p className="mb-2 text-[13px] font-medium text-muted">
           {initialSpec ? "Example exam size" : "Example size presets"}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -367,7 +367,7 @@ function ImageResizer({
               }`}
             >
               {preset.width} × {preset.height} px · {preset.maxKB} KB
-              <span className="ml-2 font-mono text-[10px] uppercase text-muted">
+              <span className="ml-2 text-[11px] font-medium text-muted">
                 Example
               </span>
             </button>
@@ -383,7 +383,7 @@ function ImageResizer({
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <label className="block">
-          <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+          <span className="mb-1 block text-[13px] font-medium text-muted">
             Width px
           </span>
           <input
@@ -392,11 +392,11 @@ function ImageResizer({
             step="1"
             value={width}
             onChange={(event) => setWidth(event.target.value)}
-            className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
           />
         </label>
         <label className="block">
-          <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+          <span className="mb-1 block text-[13px] font-medium text-muted">
             Height px
           </span>
           <input
@@ -405,11 +405,11 @@ function ImageResizer({
             step="1"
             value={height}
             onChange={(event) => setHeight(event.target.value)}
-            className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
           />
         </label>
         <label className="col-span-2 block sm:col-span-1">
-          <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+          <span className="mb-1 block text-[13px] font-medium text-muted">
             Max KB
           </span>
           <input
@@ -418,13 +418,13 @@ function ImageResizer({
             step="1"
             value={maxKB}
             onChange={(event) => setMaxKB(event.target.value)}
-            className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
           />
         </label>
       </div>
 
       <fieldset>
-        <legend className="mb-2 font-mono text-xs uppercase tracking-wide text-muted">
+        <legend className="mb-2 text-[13px] font-medium text-muted">
           Fit
         </legend>
         <div className="flex flex-wrap gap-2">
@@ -476,7 +476,7 @@ function ImageResizer({
         }}
         onDragLeave={() => setIsDraggingFile(false)}
         onDrop={handleDrop}
-        className={`flex min-h-28 cursor-pointer flex-col justify-center border border-dashed px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent ${
+        className={`flex min-h-28 cursor-pointer flex-col justify-center rounded-[20px] border border-dashed px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent ${
           isDraggingFile
             ? "border-accent bg-surface"
             : "border-line bg-surface"
@@ -501,7 +501,7 @@ function ImageResizer({
 
       {isPhoto && fit === "cover" && image && (
         <div>
-          <p className="mb-2 font-mono text-xs uppercase tracking-wide text-muted">
+          <p className="mb-2 text-[13px] font-medium text-muted">
             Crop. Drag the image or use arrow keys.
           </p>
           <div className="checkerboard flex h-72 items-center justify-center overflow-hidden border border-line p-3">
@@ -520,7 +520,7 @@ function ImageResizer({
             />
           </div>
           <label className="mt-3 block max-w-sm">
-            <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+            <span className="mb-1 block text-[13px] font-medium text-muted">
               Zoom
             </span>
             <input
@@ -564,28 +564,28 @@ function ImageResizer({
       </div>
 
       {isSample && (
-        <p className="font-mono text-xs uppercase text-muted">
+        <p className="text-[13px] font-medium text-muted">
           Sample image. Choose yours.
         </p>
       )}
 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-line py-4 text-sm">
         <div>
-          <dt className="font-mono text-xs uppercase text-muted">Pixel size</dt>
+          <dt className="text-[13px] font-medium text-muted">Pixel size</dt>
           <dd>{settingsAreValid ? `${widthPx} × ${heightPx} px` : "—"}</dd>
         </div>
         <div>
-          <dt className="font-mono text-xs uppercase text-muted">File size</dt>
+          <dt className="text-[13px] font-medium text-muted">File size</dt>
           <dd>{result ? formatKilobytes(result.blob.size) : "—"}</dd>
         </div>
         <div>
-          <dt className="font-mono text-xs uppercase text-muted">
+          <dt className="text-[13px] font-medium text-muted">
             Quality used
           </dt>
           <dd>{result ? `${Math.round(result.quality * 100)}%` : "—"}</dd>
         </div>
         <div>
-          <dt className="font-mono text-xs uppercase text-muted">File limit</dt>
+          <dt className="text-[13px] font-medium text-muted">File limit</dt>
           <dd>{settingsAreValid ? `${maxKBValue} KB` : "—"}</dd>
         </div>
       </dl>
@@ -594,15 +594,15 @@ function ImageResizer({
         {result && (
           <p
             role="status"
-            className={`border-[1.5px] px-3 py-1 font-mono text-xs uppercase ${
-              result.fits ? "border-ok text-ok" : "border-error text-error"
+            className={`rounded-full px-3 py-1 text-[13px] font-semibold ${
+              result.fits ? "bg-ok-bg text-ok" : "bg-error-bg text-error"
             }`}
           >
             {result.fits ? `Fits ${maxKBValue} KB` : "Too large"}
           </p>
         )}
         {isProcessing && (
-          <p role="status" className="font-mono text-xs text-muted">
+          <p role="status" className="text-[13px] text-muted">
             Updating preview...
           </p>
         )}
@@ -631,7 +631,7 @@ function ImageResizer({
         type="button"
         onClick={downloadImage}
         disabled={!result?.fits || isProcessing}
-        className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
+        className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
       >
         Download JPEG
       </button>

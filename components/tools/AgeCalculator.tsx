@@ -83,32 +83,32 @@ export default function AgeCalculator({
   const controls = (
     <>
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Date of birth
         </span>
         <input
           type="date"
           value={dateOfBirth}
           onChange={(event) => setDateOfBirth(event.target.value)}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         />
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Age as on
         </span>
         <input
           type="date"
           value={ageAsOn}
           onChange={(event) => setAgeAsOn(event.target.value)}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         />
       </label>
 
       <div className="grid max-w-sm grid-cols-2 gap-3">
         <label>
-          <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+          <span className="mb-1 block text-[13px] font-medium text-muted">
             Minimum age
           </span>
           <input
@@ -118,11 +118,11 @@ export default function AgeCalculator({
             inputMode="numeric"
             value={minimumAge}
             onChange={(event) => setMinimumAge(event.target.value)}
-            className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
           />
         </label>
         <label>
-          <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+          <span className="mb-1 block text-[13px] font-medium text-muted">
             Maximum age
           </span>
           <input
@@ -132,13 +132,13 @@ export default function AgeCalculator({
             inputMode="numeric"
             value={maximumAge}
             onChange={(event) => setMaximumAge(event.target.value)}
-            className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
           />
         </label>
       </div>
 
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Optional category relaxation (years)
         </span>
         <input
@@ -148,40 +148,40 @@ export default function AgeCalculator({
           inputMode="numeric"
           value={relaxationYears}
           onChange={(event) => setRelaxationYears(event.target.value)}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         />
       </label>
 
-      <p className="border border-line bg-surface px-3 py-2 text-sm text-muted">
+      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm text-muted">
         Relaxation depends on your category and the exam notification.
       </p>
     </>
   );
 
   const result = (
-    <div className="min-h-40 border border-line bg-surface p-4">
+    <div className="min-h-40 rounded-2xl border border-line bg-surface p-4">
       {calculation?.error ? (
         <p role="alert" className="text-sm text-error">
           {calculation.error}
         </p>
       ) : calculation?.age ? (
         <>
-          <h2 className="font-heading text-lg font-semibold">Age result</h2>
+          <h2 className="font-heading tracking-tight text-xl font-medium">Age result</h2>
           <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
             <div>
-              <dt className="font-mono text-xs uppercase text-muted">Years</dt>
+              <dt className="text-[13px] font-medium text-muted">Years</dt>
               <dd>{calculation.age.years}</dd>
             </div>
             <div>
-              <dt className="font-mono text-xs uppercase text-muted">Months</dt>
+              <dt className="text-[13px] font-medium text-muted">Months</dt>
               <dd>{calculation.age.months}</dd>
             </div>
             <div>
-              <dt className="font-mono text-xs uppercase text-muted">Days</dt>
+              <dt className="text-[13px] font-medium text-muted">Days</dt>
               <dd>{calculation.age.days}</dd>
             </div>
             <div>
-              <dt className="font-mono text-xs uppercase text-muted">
+              <dt className="text-[13px] font-medium text-muted">
                 Total days
               </dt>
               <dd>{calculation.age.totalDays.toLocaleString("en-IN")}</dd>
@@ -191,10 +191,10 @@ export default function AgeCalculator({
           {calculation.status && (
             <p
               role="status"
-              className={`mt-5 w-fit border-[1.5px] px-3 py-1 font-mono text-xs uppercase ${
+              className={`mt-5 w-fit rounded-full px-3 py-1 text-[13px] font-semibold ${
                 calculation.status === "within-limit"
-                  ? "border-ok text-ok"
-                  : "border-error text-error"
+                  ? "bg-ok-bg text-ok"
+                  : "bg-error-bg text-error"
               }`}
             >
               {statusText[calculation.status]}

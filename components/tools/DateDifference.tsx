@@ -33,25 +33,25 @@ export default function DateDifference() {
   const controls = (
     <>
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           First date
         </span>
         <input
           type="date"
           value={firstDate}
           onChange={(event) => setFirstDate(event.target.value)}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         />
       </label>
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Second date
         </span>
         <input
           type="date"
           value={secondDate}
           onChange={(event) => setSecondDate(event.target.value)}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         />
       </label>
       <p className="text-sm text-muted">
@@ -62,17 +62,17 @@ export default function DateDifference() {
   );
 
   const result = (
-    <div className="min-h-40 border border-line bg-surface p-4">
+    <div className="min-h-40 rounded-2xl border border-line bg-surface p-4">
       {error ? (
         <p role="alert" className="text-sm text-error">
           {error}
         </p>
       ) : difference !== null ? (
         <>
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
+          <p className="text-[13px] font-medium text-muted">
             Days between dates
           </p>
-          <p className="mt-2 font-heading text-4xl font-bold">
+          <p className="mt-2 font-heading tracking-tight text-4xl font-medium">
             {difference.toLocaleString("en-IN")}
           </p>
           <p className="mt-2 text-sm text-muted">

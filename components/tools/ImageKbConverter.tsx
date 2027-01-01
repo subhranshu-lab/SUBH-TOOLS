@@ -148,10 +148,10 @@ export default function ImageKbConverter() {
 
   const controls = (
     <>
-      <p className="border border-line bg-surface px-3 py-2 text-sm">
+      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
         Your files never leave your device. Images are converted in this browser.
       </p>
-      <label className="flex min-h-24 max-w-xl cursor-pointer flex-col justify-center border border-dashed border-line bg-surface px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
+      <label className="flex min-h-24 max-w-xl cursor-pointer flex-col justify-center rounded-[20px] border border-dashed border-line bg-surface px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
         <span className="font-medium">
           {isLoading ? "Opening image..." : "Choose an image"}
         </span>
@@ -168,11 +168,11 @@ export default function ImageKbConverter() {
       </label>
 
       {image && (
-        <p className="break-all font-mono text-xs text-muted">{fileName}</p>
+        <p className="break-all text-[13px] text-muted">{fileName}</p>
       )}
 
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Convert to
         </span>
         <select
@@ -182,7 +182,7 @@ export default function ImageKbConverter() {
             setResult(null);
           }}
           disabled={isConverting}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         >
           {outputFormats.map((item) => (
             <option key={item.mimeType} value={item.mimeType}>
@@ -193,7 +193,7 @@ export default function ImageKbConverter() {
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 flex justify-between gap-3 font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 flex justify-between gap-3 text-[13px] font-medium text-muted">
           <span>Quality</span>
           <span>{quality}%</span>
         </span>
@@ -227,7 +227,7 @@ export default function ImageKbConverter() {
         type="button"
         onClick={() => void convertImage()}
         disabled={!image || isLoading || isConverting}
-        className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
+        className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
       >
         {isConverting
           ? "Converting..."
@@ -237,10 +237,10 @@ export default function ImageKbConverter() {
   );
 
   const resultPanel = (
-    <div className="min-h-40 border border-line bg-surface p-4">
+    <div className="min-h-40 rounded-2xl border border-line bg-surface p-4">
       {result ? (
         <>
-          <h2 className="font-heading text-lg font-semibold">Converted image</h2>
+          <h2 className="font-heading tracking-tight text-xl font-medium">Converted image</h2>
           <Image
             src={result.previewUrl}
             alt={`Converted ${result.fileName}`}
@@ -252,13 +252,13 @@ export default function ImageKbConverter() {
           />
           <dl className="mt-3 space-y-2 text-sm">
             <div>
-              <dt className="font-mono text-xs uppercase text-muted">
+              <dt className="text-[13px] font-medium text-muted">
                 File size
               </dt>
               <dd>{formatFileSize(result.blob.size)}</dd>
             </div>
             <div>
-              <dt className="font-mono text-xs uppercase text-muted">
+              <dt className="text-[13px] font-medium text-muted">
                 Pixel size
               </dt>
               <dd>
@@ -269,7 +269,7 @@ export default function ImageKbConverter() {
           <button
             type="button"
             onClick={downloadImage}
-            className="mt-4 border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90"
+            className="mt-4 rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90"
           >
             Download {result.fileName}
           </button>

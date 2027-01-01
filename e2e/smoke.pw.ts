@@ -47,8 +47,16 @@ async function expectNoHorizontalOverflow(page: Page, width: number) {
 
 test("home page loads", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Get your exam form files ready." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /fit the form/ })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Footer navigation" })).toBeVisible();
+});
+
+test("home workspace loads an exam's sizes into the photo tool", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /SSC CGL/ }).click();
+  await expect(page.getByRole("heading", { name: /Resize Photo for SSC CGL/ })).toBeVisible();
+  await page.getByRole("tab", { name: "Age" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Age");
 });
 
 test("photo resizer processes a 6 MB image and downloads within the limit", async ({ page }) => {

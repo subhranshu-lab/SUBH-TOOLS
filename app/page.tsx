@@ -1,4 +1,6 @@
 import AdSlot from "@/components/ads/AdSlot";
+import Hero from "@/components/home/Hero";
+import HomeWorkspace from "@/components/home/HomeWorkspace";
 import PageContainer from "@/components/layout/PageContainer";
 import ToolCardGrid from "@/components/tools/ToolCardGrid";
 import { generateCanonicalMetadata } from "@/lib/seo";
@@ -7,41 +9,31 @@ export const metadata = generateCanonicalMetadata("/");
 
 export default function Home() {
   return (
-    <PageContainer className="py-8 sm:py-12">
-      <main className="space-y-10">
-        <section aria-labelledby="home-title" className="max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
-            Free tools for Indian exam and job forms
-          </p>
-          <h1
-            id="home-title"
-            className="mt-3 font-heading text-3xl font-bold leading-tight sm:text-4xl"
+    <main>
+      <PageContainer>
+        <Hero />
+      </PageContainer>
+
+      <HomeWorkspace />
+
+      <section id="tools" aria-labelledby="tools-title" className="scroll-mt-4 pb-14 md:pb-[72px]">
+        <PageContainer>
+          <h2
+            id="tools-title"
+            className="font-heading text-[clamp(34px,4.6vw,52px)] font-medium leading-[1.05] tracking-tight"
           >
-            Get your exam form files ready.
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-muted sm:text-lg">
-            Resize photos and signatures, work with PDFs, and check your age
-            for application forms.
+            All tools
+          </h2>
+          <p className="mb-6 mt-3 max-w-[56ch] text-muted">
+            Every tool has its own page, with a short guide for filling in your
+            form.
           </p>
-          <p className="mt-5 inline-block border border-line bg-surface px-3 py-2 text-sm text-ink">
-            Your files never leave your device.
-          </p>
-        </section>
-
-        <section id="tools" aria-labelledby="tools-title">
-          <div className="mb-4 border-b border-line pb-3">
-            <h2
-              id="tools-title"
-              className="font-heading text-2xl font-semibold"
-            >
-              Tools for exam forms
-            </h2>
-          </div>
           <ToolCardGrid />
-        </section>
-
-        <AdSlot format="banner" />
-      </main>
-    </PageContainer>
+          <div className="mt-12">
+            <AdSlot format="banner" />
+          </div>
+        </PageContainer>
+      </section>
+    </main>
   );
 }

@@ -16,11 +16,11 @@ export default function PrivacyPolicyPage() {
   return (
     <PageContainer className="py-8">
       <main className="max-w-3xl space-y-6 text-ink">
-        <header className="border-b-2 border-ink pb-4">
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
+        <header className="border-b border-line pb-6">
+          <p className="text-[13px] font-medium text-muted">
             Subh Tools / Privacy
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold">
+          <h1 className="mt-2 font-heading tracking-tight text-4xl font-medium">
             Privacy Policy
           </h1>
           <p className="mt-2 text-sm text-muted">
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Files and calculator entries
           </h2>
           <p>
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Site requests and analytics
           </h2>
           <p>
@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Ads, cookies, and your choice
           </h2>
           <p>
@@ -110,7 +110,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Contact messages and the DPDP Act
           </h2>
           <p>
@@ -140,7 +140,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Changes to this policy
           </h2>
           <p>

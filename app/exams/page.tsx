@@ -9,11 +9,11 @@ export default function ExamsPage() {
   return (
     <PageContainer className="py-8">
       <main className="text-ink">
-        <header className="mb-8 border-b-2 border-ink pb-4">
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
+        <header className="mb-8 border-b border-line pb-6">
+          <p className="text-[13px] font-medium text-muted">
             Subh Tools / Exams
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold">
+          <h1 className="mt-2 font-heading tracking-tight text-4xl font-medium">
             Exam-specific tools
           </h1>
           <p className="mt-2 max-w-2xl text-muted">
@@ -24,9 +24,9 @@ export default function ExamsPage() {
 
         <p
           role="note"
-          className="mb-6 border-2 border-warn bg-surface px-4 py-3 text-sm"
+          className="mb-6 rounded-2xl border border-warn bg-warn-bg px-4 py-3 text-sm"
         >
-          <strong className="font-mono uppercase text-warn">
+          <strong className="font-medium text-warn">
             Example values
           </strong>
           <span className="mt-1 block">
@@ -35,14 +35,14 @@ export default function ExamsPage() {
           </span>
         </p>
 
-        <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {exams.map((exam) => (
             <li
               key={exam.slug}
               id={exam.slug}
-              className="border-t border-line"
+              className="rounded-[20px] border border-line bg-surface px-5"
             >
-              <h2 className="pt-4 font-heading text-lg font-semibold">
+              <h2 className="pt-4 font-heading tracking-tight text-xl font-medium">
                 {exam.shortName}
               </h2>
               <p className="mt-1 text-sm text-muted">{exam.name}</p>

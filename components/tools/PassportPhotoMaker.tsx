@@ -260,7 +260,7 @@ export default function PassportPhotoMaker() {
 
   const controls = (
     <>
-      <p className="border border-line bg-surface px-3 py-2 text-sm">
+      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
         Your files never leave your device. Photos are processed in this browser.
       </p>
 
@@ -271,7 +271,7 @@ export default function PassportPhotoMaker() {
         }}
         onDragLeave={() => setIsDraggingFile(false)}
         onDrop={handleDrop}
-        className={`flex min-h-24 cursor-pointer flex-col justify-center border border-dashed px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent ${
+        className={`flex min-h-24 cursor-pointer flex-col justify-center rounded-[20px] border border-dashed px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent ${
           isDraggingFile ? "border-accent bg-surface" : "border-line bg-surface"
         }`}
       >
@@ -291,13 +291,13 @@ export default function PassportPhotoMaker() {
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Photo size
         </span>
         <select
           value={photoPresetId}
           onChange={(event) => setPhotoPresetId(event.target.value)}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         >
           {PHOTO_SIZE_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
@@ -308,13 +308,13 @@ export default function PassportPhotoMaker() {
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Print sheet
         </span>
         <select
           value={sheetPresetId}
           onChange={(event) => setSheetPresetId(event.target.value)}
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         >
           {PRINT_SHEET_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
@@ -325,7 +325,7 @@ export default function PassportPhotoMaker() {
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 block font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 block text-[13px] font-medium text-muted">
           Background colour
         </span>
         <select
@@ -333,7 +333,7 @@ export default function PassportPhotoMaker() {
           onChange={(event) =>
             setBackgroundId(event.target.value as PhotoBackgroundId)
           }
-          className="w-full border border-line border-b-2 border-b-ink bg-surface px-3 py-2 text-ink"
+          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
         >
           {PHOTO_BACKGROUNDS.map((option) => (
             <option key={option.id} value={option.id}>
@@ -344,7 +344,7 @@ export default function PassportPhotoMaker() {
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 flex justify-between gap-3 font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 flex justify-between gap-3 text-[13px] font-medium text-muted">
           <span>Zoom</span>
           <span>{crop.zoom.toFixed(1)}×</span>
         </span>
@@ -365,7 +365,7 @@ export default function PassportPhotoMaker() {
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 flex justify-between gap-3 font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 flex justify-between gap-3 text-[13px] font-medium text-muted">
           <span>Left / right position</span>
           <span>{Math.round(crop.x * 100)}%</span>
         </span>
@@ -386,7 +386,7 @@ export default function PassportPhotoMaker() {
       </label>
 
       <label className="block max-w-sm">
-        <span className="mb-1 flex justify-between gap-3 font-mono text-xs uppercase tracking-wide text-muted">
+        <span className="mb-1 flex justify-between gap-3 text-[13px] font-medium text-muted">
           <span>Up / down position</span>
           <span>{Math.round(crop.y * 100)}%</span>
         </span>
@@ -423,7 +423,7 @@ export default function PassportPhotoMaker() {
   const result = (
     <div className="space-y-5">
       <section className="space-y-2">
-        <h2 className="font-heading text-lg font-semibold">Single photo</h2>
+        <h2 className="font-heading tracking-tight text-xl font-medium">Single photo</h2>
         <div className="flex min-h-56 items-center justify-center border border-line bg-surface p-3">
           {image ? (
             <canvas
@@ -440,14 +440,14 @@ export default function PassportPhotoMaker() {
             <p className="text-sm text-muted">Choose a photo to preview it.</p>
           )}
         </div>
-        <p className="font-mono text-xs text-muted">
+        <p className="text-[13px] text-muted">
           {photoPreset.label} · {photoSize.width} × {photoSize.height} px at{" "}
           {PRINT_DPI} dpi
         </p>
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-heading text-lg font-semibold">Print sheet</h2>
+        <h2 className="font-heading tracking-tight text-xl font-medium">Print sheet</h2>
         <div className="flex min-h-64 items-center justify-center border border-line bg-surface p-3">
           {image ? (
             <canvas
@@ -460,7 +460,7 @@ export default function PassportPhotoMaker() {
             <p className="text-sm text-muted">The print sheet preview appears here.</p>
           )}
         </div>
-        <p className="font-mono text-xs text-muted">
+        <p className="text-[13px] text-muted">
           {layout.copies} {layout.copies === 1 ? "copy" : "copies"} ·{" "}
           {sheetPreset.label} · {layout.sheet.width} × {layout.sheet.height} px
           at {PRINT_DPI} dpi
@@ -472,7 +472,7 @@ export default function PassportPhotoMaker() {
           type="button"
           onClick={() => void downloadPhoto()}
           disabled={!image || isDownloading !== null}
-          className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
+          className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
         >
           {isDownloading === "photo" ? "Preparing photo..." : "Download single photo"}
         </button>
@@ -480,7 +480,7 @@ export default function PassportPhotoMaker() {
           type="button"
           onClick={() => void downloadSheet()}
           disabled={!image || !layout.copies || isDownloading !== null}
-          className="border border-ink bg-surface px-4 py-2 font-medium text-ink hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:border-line disabled:text-muted"
+          className="rounded-full border border-ink bg-surface px-6 py-3 font-medium text-ink hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:border-line disabled:text-muted"
         >
           {isDownloading === "sheet" ? "Preparing sheet..." : "Download print sheet"}
         </button>

@@ -14,11 +14,11 @@ export default function AboutPage() {
   return (
     <PageContainer className="py-8">
       <main className="max-w-3xl space-y-6 text-ink">
-        <header className="border-b-2 border-ink pb-4">
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
+        <header className="border-b border-line pb-6">
+          <p className="text-[13px] font-medium text-muted">
             Subh Tools / About
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold">
+          <h1 className="mt-2 font-heading tracking-tight text-4xl font-medium">
             About Subh Tools
           </h1>
           <p className="mt-2 text-muted">
@@ -28,7 +28,7 @@ export default function AboutPage() {
         </header>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">Who runs it</h2>
+          <h2 className="font-heading tracking-tight text-2xl font-medium">Who runs it</h2>
           <p>
             Subh Tools is an independently maintained utility project. The
             individual operator is not currently named on this site. It is not
@@ -38,7 +38,7 @@ export default function AboutPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">Why it exists</h2>
+          <h2 className="font-heading tracking-tight text-2xl font-medium">Why it exists</h2>
           <p>
             Application forms often ask for a photo, signature, or document
             with a particular pixel size or file limit. Subh Tools brings
@@ -53,7 +53,7 @@ export default function AboutPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Privacy by design
           </h2>
           <p>

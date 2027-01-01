@@ -14,15 +14,15 @@ export default function DisclaimerPage() {
   return (
     <PageContainer className="py-8">
       <main className="max-w-3xl space-y-6 text-ink">
-        <header className="border-b-2 border-ink pb-4">
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
+        <header className="border-b border-line pb-6">
+          <p className="text-[13px] font-medium text-muted">
             Subh Tools / Disclaimer
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold">Disclaimer</h1>
+          <h1 className="mt-2 font-heading tracking-tight text-4xl font-medium">Disclaimer</h1>
         </header>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Independent service
           </h2>
           <p>
@@ -34,7 +34,7 @@ export default function DisclaimerPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Check official notifications
           </h2>
           <p>
@@ -58,7 +58,7 @@ export default function DisclaimerPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             No application or eligibility decision
           </h2>
           <p>

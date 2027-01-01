@@ -66,9 +66,9 @@ export default function ExamToolSeoContent({
         {exam.isExample && (
           <p
             role="note"
-            className="border-2 border-warn bg-surface px-4 py-3 text-sm text-ink"
+            className="rounded-2xl border border-warn bg-warn-bg px-4 py-3 text-sm text-ink"
           >
-            <strong className="font-mono uppercase text-warn">
+            <strong className="font-medium text-warn">
               Example values
             </strong>
             <span className="mt-1 block">{getExampleBannerText()}</span>
@@ -76,7 +76,7 @@ export default function ExamToolSeoContent({
         )}
 
         <section>
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             How to use this {toolLabels[tool]} page
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-muted">{content.guide}</p>
@@ -88,7 +88,7 @@ export default function ExamToolSeoContent({
         </section>
 
         <section>
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             {exam.shortName} example specifications
           </h2>
           <p className="mt-1 text-sm text-muted">
@@ -102,7 +102,7 @@ export default function ExamToolSeoContent({
                     <th scope="row" className="py-2 pr-4 font-medium">
                       {label}
                     </th>
-                    <td className="py-2 font-mono">{value}</td>
+                    <td className="py-2 font-medium tabular-nums">{value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -113,7 +113,7 @@ export default function ExamToolSeoContent({
         <AdSlot format="in-article" />
 
         <section>
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Questions about {exam.shortName}
           </h2>
           <dl className="mt-3 divide-y divide-line border-y border-line">
@@ -158,7 +158,7 @@ export default function ExamToolSeoContent({
         </section>
 
         <nav aria-label="Related exam pages">
-          <h2 className="font-heading text-lg font-semibold">
+          <h2 className="font-heading tracking-tight text-xl font-medium">
             More {exam.shortName} tools
           </h2>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -178,7 +178,7 @@ export default function ExamToolSeoContent({
         </nav>
 
         <nav aria-label={`Other ${toolLabels[tool]} exam pages`}>
-          <h2 className="font-heading text-lg font-semibold">
+          <h2 className="font-heading tracking-tight text-xl font-medium">
             {toolLabels[tool]} pages for other exams
           </h2>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">

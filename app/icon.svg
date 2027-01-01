@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#2336b8" />
-  <path d="M48 17H24a8 8 0 0 0-8 8v2a8 8 0 0 0 6 7.75l18 4.5a4 4 0 0 1 3 3.88v1.37a4.5 4.5 0 0 1-4.5 4.5H16v-7h21v-1.37l-18-4.5A15 15 0 0 1 8 23.58v-2A15 15 0 0 1 23 6h25z" fill="#fff" />
+  <style>
+    .k{stroke:#2E2923}.f{fill:#2E2923}.s{fill:#3D4A36}.r{stroke:#3D4A36}
+    @media (prefers-color-scheme:dark){.k{stroke:#F1E9DC}.f{fill:#F1E9DC}.s{fill:#9DB68A}.r{stroke:#9DB68A}}
+  </style>
+  <path class="k" d="M6 19V6h13M45 6h13v13M58 45v13H45M19 58H6V45" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="s" d="M20 40A12 12 0 0 1 44 40Z"/>
+  <path class="r" d="M32 25v-4M21.4 29.4l-2.8-2.8M42.6 29.4l2.8-2.8" fill="none" stroke-width="3" stroke-linecap="round"/>
+  <rect class="f" x="16" y="43.5" width="32" height="3.2" rx="1.6"/>
 </svg>

@@ -136,10 +136,10 @@ export default function ImageToPdf() {
 
   const controls = (
     <>
-      <p className="border border-line bg-surface px-3 py-2 text-sm">
+      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
         Your files never leave your device. Images are converted in this browser.
       </p>
-      <label className="flex min-h-24 max-w-xl cursor-pointer flex-col justify-center border border-dashed border-line bg-surface px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
+      <label className="flex min-h-24 max-w-xl cursor-pointer flex-col justify-center rounded-[20px] border border-dashed border-line bg-surface px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
         <span className="font-medium">Choose one or more images</span>
         <span className="mt-1 text-sm text-muted">
           Each image is fitted on its own A4 page.
@@ -172,7 +172,7 @@ export default function ImageToPdf() {
                   setResult(null);
                 }}
                 disabled={isConverting}
-                className="shrink-0 border border-line bg-surface px-2 py-1 text-sm text-error disabled:opacity-50"
+                className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-sm text-error disabled:opacity-50"
               >
                 Remove
               </button>
@@ -196,7 +196,7 @@ export default function ImageToPdf() {
         type="button"
         onClick={() => void createPdf()}
         disabled={!files.length || isConverting}
-        className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
+        className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
       >
         {isConverting ? "Creating PDF..." : "Create A4 PDF"}
       </button>
@@ -213,10 +213,10 @@ export default function ImageToPdf() {
   );
 
   const resultPanel = (
-    <div className="min-h-40 border border-line bg-surface p-4">
+    <div className="min-h-40 rounded-2xl border border-line bg-surface p-4">
       {result ? (
         <>
-          <h2 className="font-heading text-lg font-semibold">A4 PDF ready</h2>
+          <h2 className="font-heading tracking-tight text-xl font-medium">A4 PDF ready</h2>
           <p className="mt-2 text-sm">
             {result.pages} {result.pages === 1 ? "page" : "pages"} ·{" "}
             {(result.blob.size / 1024).toFixed(1)} KB
@@ -224,7 +224,7 @@ export default function ImageToPdf() {
           <button
             type="button"
             onClick={downloadPdf}
-            className="mt-4 border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90"
+            className="mt-4 rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90"
           >
             Download images.pdf
           </button>

@@ -150,7 +150,7 @@ export default function PdfMerge() {
 
   const controls = (
     <>
-      <p className="border border-line bg-surface px-3 py-2 text-sm">
+      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
         Your files never leave your device. PDFs are processed in this browser.
       </p>
 
@@ -161,7 +161,7 @@ export default function PdfMerge() {
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`flex min-h-28 cursor-pointer flex-col justify-center border border-dashed px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent ${
+        className={`flex min-h-28 cursor-pointer flex-col justify-center rounded-[20px] border border-dashed px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent ${
           isDragging ? "border-accent bg-surface" : "border-line bg-surface"
         }`}
       >
@@ -190,7 +190,7 @@ export default function PdfMerge() {
             >
               <div className="min-w-0">
                 <p className="break-all font-medium">{item.file.name}</p>
-                <p className="mt-1 font-mono text-xs text-muted">
+                <p className="mt-1 text-[13px] text-muted">
                   {item.pageCount} {item.pageCount === 1 ? "page" : "pages"} ·{" "}
                   {formatFileSize(item.file.size)}
                 </p>
@@ -201,7 +201,7 @@ export default function PdfMerge() {
                   aria-label={`Move ${item.file.name} up`}
                   onClick={() => moveFile(index, -1)}
                   disabled={index === 0 || isMerging}
-                  className="border border-line bg-surface px-2 py-1 text-sm disabled:opacity-40"
+                  className="rounded-full border border-line bg-surface px-3 py-1 text-sm disabled:opacity-40"
                 >
                   Up
                 </button>
@@ -210,7 +210,7 @@ export default function PdfMerge() {
                   aria-label={`Move ${item.file.name} down`}
                   onClick={() => moveFile(index, 1)}
                   disabled={index === files.length - 1 || isMerging}
-                  className="border border-line bg-surface px-2 py-1 text-sm disabled:opacity-40"
+                  className="rounded-full border border-line bg-surface px-3 py-1 text-sm disabled:opacity-40"
                 >
                   Down
                 </button>
@@ -219,7 +219,7 @@ export default function PdfMerge() {
                   aria-label={`Remove ${item.file.name}`}
                   onClick={() => removeFile(item.id)}
                   disabled={isMerging}
-                  className="border border-line bg-surface px-2 py-1 text-sm text-error disabled:opacity-40"
+                  className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-error disabled:opacity-40"
                 >
                   Remove
                 </button>
@@ -239,7 +239,7 @@ export default function PdfMerge() {
         type="button"
         onClick={() => void mergeFiles()}
         disabled={!files.length || isMerging || isAddingFiles}
-        className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
+        className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90 disabled:cursor-not-allowed disabled:border-line disabled:bg-line disabled:text-muted"
       >
         {isMerging ? "Merging..." : "Merge PDFs"}
       </button>
@@ -248,19 +248,19 @@ export default function PdfMerge() {
 
   const result = (
     <>
-      <div className="min-h-40 border border-line bg-surface p-4">
+      <div className="min-h-40 rounded-2xl border border-line bg-surface p-4">
         {merged ? (
           <>
-            <h2 className="font-heading text-lg font-semibold">Merged PDF</h2>
+            <h2 className="font-heading tracking-tight text-xl font-medium">Merged PDF</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <div>
-                <dt className="font-mono text-xs uppercase text-muted">
+                <dt className="text-[13px] font-medium text-muted">
                   Pages
                 </dt>
                 <dd>{merged.pageCount}</dd>
               </div>
               <div>
-                <dt className="font-mono text-xs uppercase text-muted">
+                <dt className="text-[13px] font-medium text-muted">
                   File size
                 </dt>
                 <dd>{formatFileSize(merged.blob.size)}</dd>
@@ -289,7 +289,7 @@ export default function PdfMerge() {
         <button
           type="button"
           onClick={downloadMerged}
-          className="border border-accent bg-accent px-4 py-2 font-medium text-background hover:opacity-90"
+          className="rounded-full border border-accent bg-accent px-6 py-3 font-medium text-background transition hover:-translate-y-px hover:opacity-90"
         >
           Download merged.pdf
         </button>

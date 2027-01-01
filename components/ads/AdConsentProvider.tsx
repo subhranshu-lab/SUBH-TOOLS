@@ -188,13 +188,13 @@ export default function AdConsentProvider({
         <aside
           role="dialog"
           aria-labelledby="ad-consent-title"
-          className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-ink bg-surface p-4 text-ink shadow-[0_-2px_8px_rgba(20,24,43,0.12)]"
+          className="fixed inset-x-0 bottom-0 z-50 rounded-t-[24px] border-t border-line bg-surface p-5 text-ink shadow-[0_-12px_30px_-18px_rgba(60,40,10,0.4)]"
         >
           <div className="mx-auto flex max-w-[1080px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <h2
                 id="ad-consent-title"
-                className="font-heading text-base font-semibold"
+                className="font-heading tracking-tight text-lg font-medium"
               >
                 Ad preferences
               </h2>
@@ -217,14 +217,14 @@ export default function AdConsentProvider({
               <button
                 type="button"
                 onClick={() => saveChoice("rejected")}
-                className="border border-line bg-surface px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+                className="rounded-xl border border-line bg-surface px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
               >
                 Reject ads
               </button>
               <button
                 type="button"
                 onClick={() => saveChoice("accepted")}
-                className="border border-accent bg-accent px-3 py-2 text-sm font-medium text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+                className="rounded-full border border-accent bg-accent px-5 py-2 text-sm font-medium text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
               >
                 Accept ads
               </button>

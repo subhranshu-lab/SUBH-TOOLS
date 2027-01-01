@@ -15,11 +15,11 @@ export default function ContactPage() {
   return (
     <PageContainer className="py-8">
       <main className="max-w-3xl space-y-6 text-ink">
-        <header className="border-b-2 border-ink pb-4">
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
+        <header className="border-b border-line pb-6">
+          <p className="text-[13px] font-medium text-muted">
             Subh Tools / Contact
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold">Contact</h1>
+          <h1 className="mt-2 font-heading tracking-tight text-4xl font-medium">Contact</h1>
           <p className="mt-2 text-muted">
             Send a correction, report a problem, or ask a question about the
             site.
@@ -27,7 +27,7 @@ export default function ContactPage() {
         </header>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">Email</h2>
+          <h2 className="font-heading tracking-tight text-2xl font-medium">Email</h2>
           <p>
             <a
               href={`mailto:${email}`}
@@ -45,7 +45,7 @@ export default function ContactPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Contact form preview
           </h2>
           <ContactForm email={email} />

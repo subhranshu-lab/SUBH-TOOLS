@@ -108,12 +108,12 @@ export default async function ToolPage({
       intro={tool.shortDescription}
       sectionLabel="Tools"
       controls={
-        <p className="border border-line bg-surface p-4 text-sm">
+        <p className="rounded-2xl border border-line bg-surface p-4 text-sm">
           This tool will be added in a later phase.
         </p>
       }
       result={
-        <p className="border border-line bg-surface p-4 text-sm text-muted">
+        <p className="rounded-2xl border border-line bg-surface p-4 text-sm text-muted">
           The tool preview will appear here.
         </p>
       }

@@ -76,7 +76,7 @@ export default function AdSlot({ format }: AdSlotProps) {
           />
         )
       ) : (
-        <span className="font-mono text-xs uppercase tracking-wide">
+        <span className="text-[13px] font-medium">
           ADVERTISEMENT
         </span>
       )}

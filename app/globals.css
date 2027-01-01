@@ -2,51 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens: warm sand, soft sage, warm ink. Matches design-reference. */
 :root {
   color-scheme: light;
-  --background: #f2f4f7;
-  --surface: #ffffff;
-  --ink: #14182b;
-  --muted: #5a6075;
-  --line: #c8cdd8;
-  --accent: #2336b8;
-  --ok: #1b6b3a;
-  --warn: #8a5300;
-  --error: #b3261e;
+  --background: #f3ede2;
+  --band: #eae1d0;
+  --surface: #fbf8f1;
+  --ink: #2e2923;
+  --muted: #7b7064;
+  --line: #ddd2bf;
+  --accent: #2e2923;
+  --accent-ink: #f3ede2;
+  --sage: #c9d4bc;
+  --sage-ink: #3d4a36;
+  --ok: #3d4a36;
+  --ok-bg: #c9d4bc;
+  --warn: #6e5a22;
+  --warn-bg: #f0e3be;
+  --error: #7a3b36;
+  --error-bg: #f1dad6;
+  --logo-sun: #3d4a36;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --background: #12141c;
-    --surface: #1a1d28;
-    --ink: #e8eaf2;
-    --muted: #9aa0b4;
-    --line: #323749;
-    --accent: #8ea2ff;
-    --ok: #7bd89b;
-    --warn: #f4c95d;
+    --background: #1e1a16;
+    --band: #252019;
+    --surface: #2b2520;
+    --ink: #f1e9dc;
+    --muted: #a79b8b;
+    --line: #3d352d;
+    --accent: #f1e9dc;
+    --accent-ink: #1e1a16;
+    --sage: #4a5843;
+    --sage-ink: #d8e4cc;
+    --ok: #d8e4cc;
+    --ok-bg: #4a5843;
+    --warn: #ebd89a;
+    --warn-bg: #4a3f20;
+    --error: #f0c2bc;
+    --error-bg: #4a2b28;
+    --logo-sun: #9db68a;
   }
 }
 
 html {
   min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
   min-height: 100%;
   background-color: var(--background);
   color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--sage-ink);
   outline-offset: 3px;
 }
 
 label:focus-within {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--sage-ink);
   outline-offset: 3px;
+  border-radius: 12px;
 }
 
 button,
@@ -63,8 +92,85 @@ nav a {
   align-items: center;
 }
 
+/* Fields and buttons get soft corners everywhere. */
+select,
+textarea,
+input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  border-radius: 12px;
+}
+
+button {
+  border-radius: 9999px;
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+
+/* Chips: toggle buttons in the tools. */
+button[aria-pressed] {
+  border-radius: 9999px;
+  text-decoration: none;
+}
+
+button[aria-pressed="true"] {
+  background-color: var(--sage);
+  border-color: var(--sage);
+  color: var(--sage-ink);
+  text-decoration: none;
+}
+
+input[type="range"] {
+  accent-color: var(--sage-ink);
+}
+
+/* Preview stage in every tool. */
 .checkerboard {
-  background-color: var(--surface);
-  background-image: conic-gradient(var(--line) 25%, transparent 0 50%, var(--line) 0 75%, transparent 0);
-  background-size: 16px 16px;
+  background-color: var(--band);
+  background-image: none;
+  border-radius: 18px;
+  border-color: transparent;
+}
+
+.checkerboard canvas,
+.checkerboard img {
+  box-shadow: 0 10px 26px -12px rgba(60, 40, 10, 0.5);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes swap {
+  from {
+    transform: translateY(0.35em);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.anim-rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.anim-swap {
+  animation: swap 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

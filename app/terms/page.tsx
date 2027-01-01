@@ -12,11 +12,11 @@ export default function TermsPage() {
   return (
     <PageContainer className="py-8">
       <main className="max-w-3xl space-y-6 text-ink">
-        <header className="border-b-2 border-ink pb-4">
-          <p className="font-mono text-xs uppercase tracking-wide text-muted">
+        <header className="border-b border-line pb-6">
+          <p className="text-[13px] font-medium text-muted">
             Subh Tools / Terms
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-bold">
+          <h1 className="mt-2 font-heading tracking-tight text-4xl font-medium">
             Terms of Use
           </h1>
           <p className="mt-2 text-sm text-muted">
@@ -25,7 +25,7 @@ export default function TermsPage() {
         </header>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Using the tools
           </h2>
           <p>
@@ -37,7 +37,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Example exam values
           </h2>
           <p>
@@ -50,7 +50,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Availability and output
           </h2>
           <p>
@@ -66,7 +66,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             External services and links
           </h2>
           <p>
@@ -77,7 +77,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-heading text-xl font-semibold">
+          <h2 className="font-heading tracking-tight text-2xl font-medium">
             Changes and applicable rights
           </h2>
           <p>

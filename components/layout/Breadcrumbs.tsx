@@ -8,7 +8,7 @@ export default function Breadcrumbs({
 }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-5">
-      <ol className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-muted">
+      <ol className="flex flex-wrap gap-x-2 gap-y-1 text-[13px] text-muted">
         {items.map((item, index) => (
           <li key={`${item.label}-${index}`} className="flex gap-2">
             {index > 0 && <span aria-hidden="true">/</span>}
