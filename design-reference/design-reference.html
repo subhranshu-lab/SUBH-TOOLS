@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subh Tools</title>
+<meta name="claude:search" content="A calm sand-and-sage website of free tools for Indian exam and job forms. A hero shows a photo shrinking from 3.2 MB to a 50 KB form limit on a loop. One workspace switches between a photo resizer, signature resizer, PDF merge, passport photo sheet and age calculator, all running in the browser. Exam shortcuts such as SSC CGL load their example sizes. Resembles a minimal utility landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<style>
+/* Layout: warm sand page. Hero with a looping file-size card, one workspace where five tools switch in place, exam shortcuts below. */
+:root{--bg:#F3EDE2;--bg2:#EAE1D0;--surface:#FBF8F1;--ink:#2E2923;--muted:#7B7064;--line:#DDD2BF;--sage:#C9D4BC;--sage-ink:#3D4A36;--rose:#F1DAD6;--rose-ink:#7A3B36;--sand:#F0E3BE;--sand-ink:#6E5A22;--btn:#2E2923;--btn-ink:#FBF8F1;--display:"Cormorant Garamond",Georgia,serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1A16;--bg2:#252019;--surface:#2B2520;--ink:#F1E9DC;--muted:#A79B8B;--line:#3D352D;--sage:#4A5843;--sage-ink:#D8E4CC;--rose:#4A2B28;--rose-ink:#F0C2BC;--sand:#4A3F20;--sand-ink:#EBD89A;--btn:#F1E9DC;--btn-ink:#1E1A16;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1A16;--bg2:#252019;--surface:#2B2520;--ink:#F1E9DC;--muted:#A79B8B;--line:#3D352D;--sage:#4A5843;--sage-ink:#D8E4CC;--rose:#4A2B28;--rose-ink:#F0C2BC;--sand:#4A3F20;--sand-ink:#EBD89A;--btn:#F1E9DC;--btn-ink:#1E1A16;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--sage-ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.logo{font:600 28px var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.logo span{font-weight:500;font-style:italic;margin-left:2px}
+.top nav{display:flex;gap:26px}
+.top nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.top nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:40px 84px}
+@media (max-width:880px){.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:20px 56px}}
+h1{font:500 clamp(46px,7.4vw,88px)/.98 var(--display);letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+.rot{display:inline-block}
+.rot em{font-style:italic;color:var(--sage-ink);background:linear-gradient(transparent 64%,var(--sage) 64%);padding-inline:.06em}
+.rot.swap em{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{transform:translateY(.35em)}to{transform:none}}
+.sub{font-size:18px;color:var(--muted);max-width:42ch;margin:0 0 30px}
+.cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 16px var(--body);background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:999px;padding:14px 26px;text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.soft{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hint{color:var(--muted);font-size:15px}
+.live{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:0 30px 60px -38px rgba(70,50,20,.45);animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+.lv-top{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.lv-top canvas{width:96px;height:auto;border-radius:14px;flex:none}
+.lv-px{font-size:14px;color:var(--muted)}
+.lv-px b{display:block;font:600 19px var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.lv-big{font:500 clamp(48px,7vw,68px)/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0 14px}
+.bar{height:10px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;width:2%;border-radius:99px;background:var(--sage-ink);transition:width .5s cubic-bezier(.2,.7,.2,1),background .3s}
+.bar.over i{background:#B9827B}
+.lv-row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;font-size:15px;color:var(--muted)}
+.tag{display:inline-block;font:600 13px var(--body);padding:5px 13px;border-radius:999px;background:var(--sage);color:var(--sage-ink)}
+.tag.bad{background:var(--rose);color:var(--rose-ink)}
+.tag.warn{background:var(--sand);color:var(--sand-ink)}
+</style>
+<div class="in">
+  <header class="top">
+    <a class="logo" href="#top">Subh<span>Tools</span></a>
+    <nav><a href="#try">Tools</a><a href="#exams">Exams</a></nav>
+  </header>
+  <section class="hero" id="top">
+    <div>
+      <h1>Make your <span class="rot" id="rot"><em>photo</em></span> fit the form.</h1>
+      <p class="sub">Resize photos and signatures, merge PDFs and make passport photos for exam and job forms. It all runs on your device, so nothing is uploaded.</p>
+      <div class="cta"><a class="btn" href="#try">Try it now</a><span class="hint">Free. No sign-up.</span></div>
+    </div>
+    <div class="live" aria-label="Example of a photo shrinking to the form limit">
+      <div class="lv-top">
+        <canvas id="lv-img" width="240" height="288" aria-hidden="true"></canvas>
+        <div class="lv-px">Pixels<b id="lv-px">200 × 230</b></div>
+      </div>
+      <div class="lv-big" id="lv-now">48 KB</div>
+      <div class="bar" id="lv-barwrap"><i id="lv-bar" style="width:2%"></i></div>
+      <div class="lv-row"><span>Form limit 50 KB</span><span class="tag" id="lv-tag">Fits 50 KB</span></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.try{background:var(--bg2);padding-block:72px}
+h2{font:500 clamp(34px,4.6vw,52px)/1.05 var(--display);letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--muted);max-width:56ch;margin:0 0 28px}
+.seg{position:relative;display:inline-flex;max-width:100%;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:26px}
+.seg .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--sage);transition:transform .35s cubic-bezier(.2,.7,.2,1),width .35s cubic-bezier(.2,.7,.2,1)}
+.seg button{position:relative;flex:none;background:none;border:0;font:500 15px var(--body);color:var(--muted);padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-selected="true"]{color:var(--sage-ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,34px)}
+.pn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:start;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.pn[hidden]{display:none}
+@media (max-width:820px){.pn{grid-template-columns:minmax(0,1fr);gap:26px}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+h3{font:500 30px/1.1 var(--display);margin:0;letter-spacing:-.01em}
+.col p.d{margin:-8px 0 0;color:var(--muted)}
+label.f{display:flex;flex-direction:column;gap:7px;font:500 13px var(--body);color:var(--muted);min-width:0}
+input[type=number],input[type=date],select{font:500 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--sage-ink)}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px dashed var(--line);border-radius:16px;padding:14px 16px}
+.pick small{color:var(--muted)}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.res{min-width:0;background:var(--bg);border-radius:20px;padding:20px}
+.stage{display:flex;align-items:center;justify-content:center;min-height:230px;padding:22px;background:var(--bg2);border-radius:14px;overflow:hidden}
+.stage img,.stage canvas{max-width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 10px 26px -12px rgba(60,40,10,.5)}
+.nums{display:flex;flex-wrap:wrap;gap:12px 34px;margin:20px 0 14px;align-items:flex-end}
+.nums div{display:flex;flex-direction:column}
+.nums span{font-size:13px;color:var(--muted)}
+.nums b{font:500 36px/1.1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.nums b.sm{font:600 18px var(--body)}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0;max-width:58ch}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:9px 12px}
+.list .nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500}
+.list .mt{font-size:13px;color:var(--muted);white-space:nowrap}
+.ib{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:500 14px var(--body)}
+.ib:hover{border-color:var(--sage-ink)}
+.bigt{font:500 clamp(34px,5vw,52px)/1.05 var(--display);letter-spacing:-.02em;margin:6px 0 6px;overflow-wrap:anywhere}
+.sm2{color:var(--muted);font-size:15px}
+</style>
+<section class="try" id="try">
+ <div class="in">
+  <h2>Try it on your own file</h2>
+  <p class="lede">Each tool opens with a sample so you can see it work. Choose your own file and the result updates as you change the numbers.</p>
+  <div class="seg" role="tablist" id="seg" aria-label="Tools">
+    <i class="ind" id="ind"></i>
+    <button type="button" role="tab" data-t="photo" aria-selected="true">Photo</button>
+    <button type="button" role="tab" data-t="signature" aria-selected="false">Signature</button>
+    <button type="button" role="tab" data-t="pdf" aria-selected="false">PDF merge</button>
+    <button type="button" role="tab" data-t="passport" aria-selected="false">Passport photo</button>
+    <button type="button" role="tab" data-t="age" aria-selected="false">Age</button>
+  </div>
+  <div class="card">
+
+   <div class="pn" id="pn-resize">
+    <div class="col">
+      <h3 id="rs-title">Resize photo to 50 KB</h3>
+      <p class="d" id="rs-desc">Set the pixels and the size limit from your form. The file is compressed until it fits.</p>
+      <label class="f">Load an exam's sizes (examples)<select id="rs-ex"></select></label>
+      <div class="r3">
+        <label class="f">Width px<input type="number" id="rs-w" min="20" max="4000" value="200"></label>
+        <label class="f">Height px<input type="number" id="rs-h" min="20" max="4000" value="230"></label>
+        <label class="f">Limit KB<input type="number" id="rs-kb" min="2" max="2000" value="50"></label>
+      </div>
+      <label class="f">Fit<select id="rs-fit"><option value="cover">Crop to fill, keep proportions</option><option value="stretch">Stretch to exact size</option></select></label>
+      <div class="pick"><div><b>Your file</b><br><small>JPG, PNG or WebP</small></div><label class="btn soft" for="rs-file" tabindex="0">Choose image<input type="file" id="rs-file" accept="image/*"></label></div>
+    </div>
+    <div class="res">
+      <div class="stage"><img id="rs-out" alt="Resized preview"></div>
+      <div class="nums">
+        <div><span>File size</span><b id="rs-sz">0 KB</b></div>
+        <div><span>Pixels</span><b class="sm" id="rs-px">-</b></div>
+        <div><span>Quality</span><b class="sm" id="rs-q">-</b></div>
+        <div><span class="tag" id="rs-tag">-</span></div>
+      </div>
+      <div class="bar" id="rs-barwrap"><i id="rs-bar"></i></div>
+      <p class="note" id="rs-smp">Showing a sample image. Downloads work on the live site; in this preview, long-press or right-click the image to save it.</p>
+    </div>
+   </div>
+
+   <div class="pn" id="pn-pdf" hidden>
+    <div class="col">
+      <h3>Merge PDFs into one</h3>
+      <p class="d">Put your marksheet, ID proof and certificates in the order the form asks for.</p>
+      <ul class="list" id="pd-list"></ul>
+      <div class="pick"><div><b>Add PDFs</b><br><small>Two or more files</small></div><label class="btn soft" for="pd-file" tabindex="0">Choose PDFs<input type="file" id="pd-file" accept="application/pdf" multiple></label></div>
+    </div>
+    <div class="res">
+      <span class="sm2">Merged file</span>
+      <div class="bigt" id="pd-size">-</div>
+      <div class="sm2" id="pd-sub">-</div>
+      <p class="note" id="pd-smp">The first two files are generated samples. Add your own PDFs to replace them.</p>
+    </div>
+   </div>
+
+   <div class="pn" id="pn-passport" hidden>
+    <div class="col">
+      <h3>Passport photo sheet</h3>
+      <p class="d">Crop to passport size and print several on one sheet at the photo shop or at home.</p>
+      <div class="r2">
+        <label class="f">Photo size<select id="pp-size"><option value="35,45">35 × 45 mm</option><option value="51,51">2 × 2 in</option></select></label>
+        <label class="f">Background<select id="pp-bg"><option value="#ffffff">White</option><option value="#eef1f4">Light grey</option><option value="#dbe8f5">Light blue</option></select></label>
+      </div>
+      <label class="f">Zoom<input type="range" id="pp-zoom" min="1" max="2.5" step="0.01" value="1"></label>
+      <label class="f">Left and right<input type="range" id="pp-x" min="-40" max="40" step="1" value="0"></label>
+      <label class="f">Up and down<input type="range" id="pp-y" min="-40" max="40" step="1" value="0"></label>
+      <div class="pick"><div><b>Your photo</b><br><small>Face forward, plain background</small></div><label class="btn soft" for="pp-file" tabindex="0">Choose photo<input type="file" id="pp-file" accept="image/*"></label></div>
+    </div>
+    <div class="res">
+      <div class="stage"><canvas id="pp-cv" aria-label="Print sheet preview"></canvas></div>
+      <div class="nums"><div><span>Sheet</span><b class="sm">5 × 7 in, 300 dpi</b></div><div><span>Photos on sheet</span><b id="pp-n">-</b></div></div>
+      <p class="note" id="pp-smp">Showing a sample picture. Choose your own photo to replace it.</p>
+    </div>
+   </div>
+
+   <div class="pn" id="pn-age" hidden>
+    <div class="col">
+      <h3>Age on the cut-off date</h3>
+      <p class="d">Exams count your age on a fixed date, not today. Enter that date from the notification.</p>
+      <div class="r2">
+        <label class="f">Date of birth<input type="date" id="ag-dob" value="2002-05-14"></label>
+        <label class="f">Age as on<input type="date" id="ag-on" value="2027-03-01"></label>
+      </div>
+      <div class="r2">
+        <label class="f">Minimum age<input type="number" id="ag-min" value="18" min="0" max="80"></label>
+        <label class="f">Maximum age<input type="number" id="ag-max" value="27" min="0" max="80"></label>
+      </div>
+      <p class="note">Example dates filled in. Relaxation for your category changes the maximum, so check your notification.</p>
+    </div>
+    <div class="res">
+      <span class="sm2">Your age</span>
+      <div class="bigt" id="ag-big">-</div>
+      <div class="sm2" id="ag-sub">-</div>
+      <div style="margin-top:16px"><span class="tag" id="ag-tag">-</span></div>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<style>
+.exams{padding-block:72px 40px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ch{font:500 16px var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:12px 22px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.ch:hover{transform:translateY(-2px);background:var(--sage);border-color:var(--sage);color:var(--sage-ink)}
+.ch small{color:var(--muted);margin-left:8px;font-size:13px}
+.ch:hover small{color:var(--sage-ink)}
+footer{padding-block:30px 60px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);margin-top:40px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--btn);color:var(--btn-ink);padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s;max-width:calc(100% - 32px);text-align:center;z-index:5}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<section class="exams in" id="exams">
+  <h2>Starting from an exam?</h2>
+  <p class="lede" style="margin-bottom:0">Pick yours and the photo tool opens with that form's sizes. These numbers are examples until each one is checked against its official notification.</p>
+  <div class="chips" id="chips"></div>
+  <footer><span>Subh Tools is not connected to any government body. Always confirm sizes in your exam notification.</span><span>Demo page</span></footer>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fmtKB=function(v){return v>=1024?(v/1024).toFixed(1)+' MB':(v<10?v.toFixed(1):Math.round(v))+' KB'};
+function tween(el,to,fmt){
+  var from=el._v===undefined?to:el._v;el._v=to;cancelAnimationFrame(el._r);
+  if(RM||from===to){el.textContent=fmt(to);return}
+  var t0=performance.now(),d=450;
+  (function step(t){var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step)})(t0);
+}
+var toastT;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2600)}
+
+/* samples */
+function cv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function samplePhoto(){
+  var c=cv(600,720),x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,'#dfe6d3');g.addColorStop(1,'#c3cfb4');x.fillStyle=g;x.fillRect(0,0,600,720);
+  x.fillStyle='#55664c';x.beginPath();x.ellipse(300,760,250,230,0,Math.PI,2*Math.PI);x.fill();
+  x.fillStyle='#d9a47f';x.fillRect(262,430,76,90);x.beginPath();x.ellipse(300,340,100,125,0,0,2*Math.PI);x.fill();
+  x.fillStyle='#2a1d17';x.beginPath();x.ellipse(300,250,106,70,0,Math.PI,2*Math.PI);x.fill();
+  x.beginPath();x.arc(262,345,7,0,7);x.arc(338,345,7,0,7);x.fill();
+  x.strokeStyle='#8a4b3a';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(268,405);x.quadraticCurveTo(300,425,332,405);x.stroke();
+  return c;
+}
+function sampleSig(){
+  var c=cv(640,240),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,640,240);x.strokeStyle='#22304a';x.lineWidth=6;x.lineCap='round';x.lineJoin='round';
+  x.beginPath();x.moveTo(60,150);x.bezierCurveTo(90,40,130,40,120,130);x.bezierCurveTo(115,190,160,60,190,110);x.bezierCurveTo(215,150,235,70,265,100);x.bezierCurveTo(300,140,320,60,350,95);x.bezierCurveTo(385,135,420,70,450,100);x.bezierCurveTo(480,130,520,90,580,120);x.stroke();
+  x.lineWidth=4;x.beginPath();x.moveTo(90,185);x.bezierCurveTo(250,165,400,200,560,170);x.stroke();return c;
+}
+
+/* hero: word rotator + looping size card */
+(function(){
+  var words=['photo','signature','PDF','passport photo'],i=0,rot=$('rot');
+  if(!RM)setInterval(function(){i=(i+1)%words.length;rot.innerHTML='<em></em>';rot.firstChild.textContent=words[i];rot.classList.remove('swap');void rot.offsetWidth;rot.classList.add('swap')},2600);
+  var lc=$('lv-img'),lx=lc.getContext('2d');lx.drawImage(samplePhoto(),0,0,240,288);
+  var FROM=3200,TO=48;
+  function set(e){
+    var kb=FROM*Math.pow(TO/FROM,e);
+    $('lv-now').textContent=fmtKB(kb);
+    $('lv-px').textContent=Math.round(600+(200-600)*e)+' × '+Math.round(720+(230-720)*e);
+    $('lv-bar').style.width=Math.max(2,(1-e)*100)+'%';
+    var ok=kb<=50;$('lv-tag').textContent=ok?'Fits 50 KB':'Too large';$('lv-tag').className='tag'+(ok?'':' bad');$('lv-barwrap').className='bar'+(ok?'':' over');
+  }
+  if(RM){set(1);return}
+  var hold1=900,move=2400,hold2=2800,tot=hold1+move+hold2,t0=performance.now();
+  (function loop(t){
+    var p=(t-t0)%tot,e=p<hold1?0:p<hold1+move?(function(k){return 1-Math.pow(1-k,3)})((p-hold1)/move):1;
+    set(e);requestAnimationFrame(loop);
+  })(t0);
+})();
+
+/* exams (example values) */
+var EX=[['SSC CGL',200,230,50,140,60,20],['IBPS PO',200,230,50,140,60,20],['RRB NTPC',320,240,70,140,60,20],['NEET UG',350,450,100,200,80,30],['JEE Main',200,230,50,200,80,30],['UPSC CSE',350,350,300,140,60,20]];
+
+/* tabs */
+var seg=$('seg'),ind=$('ind'),tool='photo';
+var PANEL={photo:'pn-resize',signature:'pn-resize',pdf:'pn-pdf',passport:'pn-passport',age:'pn-age'};
+var started={};
+function moveInd(){var b=seg.querySelector('[aria-selected="true"]');if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)'}
+function setTool(t){
+  var prev=tool;tool=t;
+  seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.t===t))});moveInd();
+  Object.keys(PANEL).forEach(function(k){var p=$(PANEL[k]);p.hidden=PANEL[k]!==PANEL[t]});
+  if(PANEL[t]==='pn-resize')loadResize(prev);
+  if(!started[t]&&PANEL[t]!=='pn-resize'){started[t]=1;({pdf:startPdf,passport:startPass,age:calcAge})[t]()}
+}
+seg.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setTool(b.dataset.t)});
+addEventListener('resize',moveInd);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInd);
+
+/* photo + signature resizer */
+var vals={photo:{w:200,h:230,kb:50},signature:{w:140,h:60,kb:20}};
+var srcs={photo:samplePhoto(),signature:sampleSig()},own={photo:false,signature:false};
+var blobUrl=null,tok=0,tmr;
+var exSel=$('rs-ex');exSel.innerHTML='<option value="-1">Custom sizes</option>';
+EX.forEach(function(e,i){var o=document.createElement('option');o.value=i;o.textContent=e[0];exSel.appendChild(o)});
+function saveVals(which){vals[which]={w:+$('rs-w').value,h:+$('rs-h').value,kb:+$('rs-kb').value}}
+function loadResize(prev){
+  if(prev&&(prev==='photo'||prev==='signature')&&prev!==tool)saveVals(prev);
+  var v=vals[tool];$('rs-w').value=v.w;$('rs-h').value=v.h;$('rs-kb').value=v.kb;
+  var ph=tool==='photo';
+  $('rs-title').textContent=ph?'Resize photo to '+v.kb+' KB':'Resize signature to '+v.kb+' KB';
+  $('rs-desc').textContent=ph?'Set the pixels and the size limit from your form. The file is compressed until it fits.':'Scan or photograph your signature on white paper, then fit it to the box your form allows.';
+  $('rs-smp').hidden=own[tool];
+  run();
+}
+async function run(){
+  var my=++tok,w=+$('rs-w').value,h=+$('rs-h').value,k=+$('rs-kb').value,tag=$('rs-tag');
+  if(!(w>0&&h>0&&k>0)){tag.className='tag warn';tag.textContent='Enter all three numbers';return}
+  var src=srcs[tool],c=cv(w,h),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);
+  var sw=src.naturalWidth||src.width,sh=src.naturalHeight||src.height;
+  if($('rs-fit').value==='cover'){var s=Math.max(w/sw,h/sh),dw=sw*s,dh=sh*s;x.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh)}else x.drawImage(src,0,0,w,h);
+  var tb=function(q){return new Promise(function(r){c.toBlob(r,'image/jpeg',q)})},max=k*1024,best;
+  var b=await tb(0.95);
+  if(b.size<=max)best={b:b,q:.95};
+  else{var lo=.05,hi=.95,low=await tb(lo);
+    if(low.size>max)best={b:low,q:lo,fail:true};
+    else{best={b:low,q:lo};for(var i=0;i<8;i++){var mid=(lo+hi)/2,t=await tb(mid);if(t.size<=max){best={b:t,q:mid};lo=mid}else hi=mid}}}
+  if(my!==tok)return;
+  if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(best.b);$('rs-out').src=blobUrl;
+  var kb=best.b.size/1024;tween($('rs-sz'),kb,fmtKB);
+  $('rs-px').textContent=w+' × '+h;$('rs-q').textContent=Math.round(best.q*100)+'%';
+  var pct=Math.min(100,Math.max(2,kb/k*100));$('rs-bar').style.width=pct+'%';
+  if(best.fail){tag.className='tag bad';tag.textContent='Too large. Lower the pixels.';$('rs-barwrap').className='bar over'}
+  else{tag.className='tag';tag.textContent='Fits '+k+' KB';$('rs-barwrap').className='bar'}
+  $('rs-title').textContent=(tool==='photo'?'Resize photo to ':'Resize signature to ')+k+' KB';
+}
+['rs-w','rs-h','rs-kb','rs-fit'].forEach(function(id){$(id).addEventListener('input',function(){
+  if(id!=='rs-fit'){exSel.value='-1'}
+  saveVals(tool);
+  clearTimeout(tmr);tmr=setTimeout(run,220)})});
+exSel.addEventListener('change',function(){var i=+exSel.value;if(i<0)return;applyExam(i,true)});
+function applyExam(i,stay){
+  var e=EX[i];vals.photo={w:e[1],h:e[2],kb:e[3]};vals.signature={w:e[4],h:e[5],kb:e[6]};exSel.value=String(i);
+  if(stay){var v=vals[tool];$('rs-w').value=v.w;$('rs-h').value=v.h;$('rs-kb').value=v.kb;run();return}
+  tool='photo';setTool('photo');exSel.value=String(i);
+}
+function loadImg(file,cb,err){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){cb(im);URL.revokeObjectURL(u)};im.onerror=function(){err&&err()};im.src=u}
+$('rs-file').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
+  loadImg(f,function(im){srcs[tool]=im;own[tool]=true;$('rs-smp').hidden=true;run()},function(){var t=$('rs-tag');t.className='tag bad';t.textContent='Could not read that image'})});
+
+/* exam chips */
+var chips=$('chips');
+EX.forEach(function(e,i){var b=document.createElement('button');b.type='button';b.className='ch';b.innerHTML='<span></span><small></small>';
+  b.firstChild.textContent=e[0];b.lastChild.textContent=e[3]+' KB';
+  b.onclick=function(){applyExam(i,false);$('try').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});toast(e[0]+' example sizes loaded')};chips.appendChild(b)});
+
+/* pdf merge */
+var items=[],pdUrl=null;
+function pdRender(){
+  var ul=$('pd-list');ul.innerHTML='';
+  items.forEach(function(it,i){var li=document.createElement('li');li.innerHTML='<span class="nm"></span><span class="mt"></span>';
+    li.querySelector('.nm').textContent=it.name;li.querySelector('.mt').textContent=it.pages+' pg · '+fmtKB(it.bytes.length/1024);
+    [['↑','Move up',function(){if(i>0){var t=items[i-1];items[i-1]=items[i];items[i]=t;pdRender();pdMerge()}}],['↓','Move down',function(){if(i<items.length-1){var t=items[i+1];items[i+1]=items[i];items[i]=t;pdRender();pdMerge()}}],['✕','Remove',function(){items.splice(i,1);pdRender();pdMerge()}]].forEach(function(a){
+      var b=document.createElement('button');b.type='button';b.className='ib';b.textContent=a[0];b.setAttribute('aria-label',a[1]+' '+it.name);b.onclick=a[2];li.appendChild(b)});
+    ul.appendChild(li)});
+}
+async function pdMerge(){
+  if(items.length<2){$('pd-size').textContent='-';$('pd-sub').textContent='Add at least two PDFs to merge.';return}
+  try{var m=await PDFLib.PDFDocument.create();
+    for(var it of items){var d=await PDFLib.PDFDocument.load(it.bytes),pg=await m.copyPages(d,d.getPageIndices());pg.forEach(function(p){m.addPage(p)})}
+    var bytes=await m.save();tween($('pd-size'),bytes.length/1024,fmtKB);$('pd-sub').textContent=m.getPageCount()+' pages from '+items.length+' files, in the order shown';
+  }catch(e){$('pd-sub').textContent='Could not merge. Remove any locked PDFs and try again.'}
+}
+async function startPdf(){
+  try{for(var s of [['sample-marksheet.pdf','Sample marksheet',2],['sample-id-proof.pdf','Sample ID proof',1]]){
+    var d=await PDFLib.PDFDocument.create(),f=await d.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    for(var i=1;i<=s[2];i++){d.addPage([595,842]).drawText(s[1]+' - page '+i,{x:60,y:760,size:22,font:f})}
+    items.push({name:s[0],bytes:await d.save(),pages:s[2],sample:true})}}catch(e){}
+  pdRender();pdMerge();
+}
+$('pd-file').addEventListener('change',async function(e){
+  $('pd-smp').hidden=true;if(items.length&&items.every(function(i){return i.sample}))items=[];
+  for(var f of e.target.files){try{var bytes=new Uint8Array(await f.arrayBuffer()),d=await PDFLib.PDFDocument.load(bytes);items.push({name:f.name,bytes:bytes,pages:d.getPageCount()})}catch(x){$('pd-sub').textContent='Skipped '+f.name+'. It is locked or not a valid PDF.'}}
+  pdRender();pdMerge();
+});
+
+/* passport sheet */
+var ppSrc=samplePhoto(),ppc=$('pp-cv'),ppx=ppc.getContext('2d');
+function drawPass(){
+  var sz=$('pp-size').value.split(',').map(Number),px=function(mm){return Math.round(mm/25.4*300)},w=px(sz[0]),h=px(sz[1]),W=1500,H=2100,gap=24,m=36;
+  ppc.width=W;ppc.height=H;ppx.fillStyle='#fff';ppx.fillRect(0,0,W,H);
+  var cols=Math.floor((W-2*m+gap)/(w+gap)),rows=Math.floor((H-2*m+gap)/(h+gap)),tw=cols*w+(cols-1)*gap,ox=(W-tw)/2,oy=m;
+  var z=+$('pp-zoom').value,ofx=+$('pp-x').value/100,ofy=+$('pp-y').value/100,sw=ppSrc.naturalWidth||ppSrc.width,sh=ppSrc.naturalHeight||ppSrc.height,s=Math.max(w/sw,h/sh)*z,dw=sw*s,dh=sh*s;
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var cx=ox+c*(w+gap),cy=oy+r*(h+gap);ppx.save();ppx.beginPath();ppx.rect(cx,cy,w,h);ppx.clip();ppx.fillStyle=$('pp-bg').value;ppx.fillRect(cx,cy,w,h);ppx.drawImage(ppSrc,cx+(w-dw)/2+ofx*w,cy+(h-dh)/2+ofy*h,dw,dh);ppx.restore();ppx.strokeStyle='#bbb';ppx.lineWidth=1;ppx.strokeRect(cx+.5,cy+.5,w-1,h-1)}
+  $('pp-n').textContent=cols*rows+' photos';ppc.style.aspectRatio=W+'/'+H;ppc.style.maxHeight='480px';ppc.style.width='auto';
+}
+function startPass(){drawPass()}
+['pp-size','pp-bg','pp-zoom','pp-x','pp-y'].forEach(function(id){$(id).addEventListener('input',drawPass)});
+$('pp-file').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;loadImg(f,function(im){ppSrc=im;$('pp-smp').hidden=true;drawPass()})});
+
+/* age */
+function calcAge(){
+  var a=$('ag-dob').value,b=$('ag-on').value,tag=$('ag-tag');
+  if(!a||!b){$('ag-big').textContent='-';$('ag-sub').textContent='Pick both dates';tag.className='tag warn';tag.textContent='Waiting for dates';return}
+  var p=function(s){var q=s.split('-').map(Number);return new Date(q[0],q[1]-1,q[2])},d1=p(a),d2=p(b);
+  if(d2<d1){$('ag-big').textContent='-';$('ag-sub').textContent='The cut-off date is before the birth date';tag.className='tag bad';tag.textContent='Check the dates';return}
+  var y=d2.getFullYear()-d1.getFullYear(),m=d2.getMonth()-d1.getMonth(),d=d2.getDate()-d1.getDate();
+  if(d<0){m--;d+=new Date(d2.getFullYear(),d2.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+  var days=Math.round((d2-d1)/864e5);
+  $('ag-big').textContent=y+' years, '+m+' months, '+d+' days';$('ag-sub').textContent=days.toLocaleString('en-IN')+' days in total';
+  var mn=+$('ag-min').value,mx=+$('ag-max').value;
+  if(y<mn){tag.className='tag bad';tag.textContent='Below the minimum of '+mn}else if(y>mx){tag.className='tag bad';tag.textContent='Above the maximum of '+mx}else{tag.className='tag';tag.textContent='Within '+mn+' to '+mx+' years'}
+}
+['ag-dob','ag-on','ag-min','ag-max'].forEach(function(id){$(id).addEventListener('input',calcAge)});
+
+/* start */
+loadResize();moveInd();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
