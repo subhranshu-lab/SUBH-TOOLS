@@ -14,6 +14,7 @@ import Image from "next/image";
 import ToolLayout from "@/components/layout/ToolLayout";
 import {
   createSampleImage,
+  createSampleSignature,
   drawImageToCanvas,
   loadImage,
   resizeToSpec,
@@ -108,7 +109,7 @@ function ImageResizer({
 
   useEffect(() => {
     let active = true;
-    createSampleImage()
+    (kind === "photo" ? createSampleImage() : createSampleSignature())
       .then((sample) => {
         if (active && !selectedFileRef.current) {
           setImage(sample);
@@ -124,7 +125,7 @@ function ImageResizer({
     return () => {
       active = false;
     };
-  }, []);
+  }, [kind]);
 
   useEffect(
     () => () => {

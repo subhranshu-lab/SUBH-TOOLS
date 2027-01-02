@@ -257,42 +257,7 @@ export async function resizeToSpec({
   };
 }
 
-export function createSampleImage(): Promise<HTMLImageElement> {
-  const canvas = document.createElement("canvas");
-  canvas.width = 480;
-  canvas.height = 600;
-
-  const context = canvas.getContext("2d");
-  if (!context) {
-    return Promise.reject(new Error("Your browser could not create the sample image."));
-  }
-
-  context.fillStyle = "#e8eaf0";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = "#2336b8";
-  context.fillRect(0, 0, 480, 108);
-  context.fillStyle = "#ffffff";
-  context.font = "600 24px sans-serif";
-  context.fillText("SUBH TOOLS", 28, 48);
-  context.font = "16px monospace";
-  context.fillText("SAMPLE IMAGE", 28, 78);
-
-  context.fillStyle = "#f4c95d";
-  context.fillRect(36, 152, 100, 100);
-  context.fillStyle = "#1a1d28";
-  context.fillRect(156, 152, 288, 100);
-  context.fillStyle = "#ffffff";
-  context.fillRect(156, 274, 288, 76);
-  context.fillStyle = "#5a6075";
-  context.fillRect(36, 372, 408, 18);
-  context.fillRect(36, 406, 320, 18);
-  context.fillRect(36, 440, 368, 18);
-  context.fillStyle = "#2336b8";
-  context.fillRect(36, 500, 140, 56);
-  context.fillStyle = "#ffffff";
-  context.font = "16px sans-serif";
-  context.fillText("TEST CROP", 54, 534);
-
+function canvasToImage(canvas: HTMLCanvasElement): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve(image);
@@ -300,4 +265,83 @@ export function createSampleImage(): Promise<HTMLImageElement> {
       reject(new Error("Your browser could not create the sample image."));
     image.src = canvas.toDataURL("image/png");
   });
+}
+
+export function createSampleImage(): Promise<HTMLImageElement> {
+  const canvas = document.createElement("canvas");
+  canvas.width = 600;
+  canvas.height = 720;
+  const x = canvas.getContext("2d");
+  if (!x) {
+    return Promise.reject(new Error("Your browser could not create the sample image."));
+  }
+
+  const g = x.createLinearGradient(0, 0, 0, 720);
+  g.addColorStop(0, "#dfe6d3");
+  g.addColorStop(1, "#c3cfb4");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 600, 720);
+
+  x.fillStyle = "#55664c";
+  x.beginPath();
+  x.ellipse(300, 760, 250, 230, 0, Math.PI, 2 * Math.PI);
+  x.fill();
+
+  x.fillStyle = "#d9a47f";
+  x.fillRect(262, 430, 76, 90);
+  x.beginPath();
+  x.ellipse(300, 340, 100, 125, 0, 0, 2 * Math.PI);
+  x.fill();
+
+  x.fillStyle = "#2a1d17";
+  x.beginPath();
+  x.ellipse(300, 250, 106, 70, 0, Math.PI, 2 * Math.PI);
+  x.fill();
+  x.beginPath();
+  x.arc(262, 345, 7, 0, 7);
+  x.arc(338, 345, 7, 0, 7);
+  x.fill();
+
+  x.strokeStyle = "#8a4b3a";
+  x.lineWidth = 5;
+  x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(268, 405);
+  x.quadraticCurveTo(300, 425, 332, 405);
+  x.stroke();
+
+  return canvasToImage(canvas);
+}
+
+export function createSampleSignature(): Promise<HTMLImageElement> {
+  const canvas = document.createElement("canvas");
+  canvas.width = 640;
+  canvas.height = 240;
+  const x = canvas.getContext("2d");
+  if (!x) {
+    return Promise.reject(new Error("Your browser could not create the sample image."));
+  }
+
+  x.fillStyle = "#fff";
+  x.fillRect(0, 0, 640, 240);
+  x.strokeStyle = "#22304a";
+  x.lineWidth = 6;
+  x.lineCap = "round";
+  x.lineJoin = "round";
+  x.beginPath();
+  x.moveTo(60, 150);
+  x.bezierCurveTo(90, 40, 130, 40, 120, 130);
+  x.bezierCurveTo(115, 190, 160, 60, 190, 110);
+  x.bezierCurveTo(215, 150, 235, 70, 265, 100);
+  x.bezierCurveTo(300, 140, 320, 60, 350, 95);
+  x.bezierCurveTo(385, 135, 420, 70, 450, 100);
+  x.bezierCurveTo(480, 130, 520, 90, 580, 120);
+  x.stroke();
+  x.lineWidth = 4;
+  x.beginPath();
+  x.moveTo(90, 185);
+  x.bezierCurveTo(250, 165, 400, 200, 560, 170);
+  x.stroke();
+
+  return canvasToImage(canvas);
 }

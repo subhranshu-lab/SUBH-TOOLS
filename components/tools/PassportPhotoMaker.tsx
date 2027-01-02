@@ -10,7 +10,12 @@ import {
   useState,
 } from "react";
 import ToolLayout from "@/components/layout/ToolLayout";
-import { drawImageToCanvas, loadImage, type ImageCrop } from "@/lib/image";
+import {
+  createSampleImage,
+  drawImageToCanvas,
+  loadImage,
+  type ImageCrop,
+} from "@/lib/image";
 import {
   calculateSheetLayout,
   canvasToPrintJpeg,
@@ -40,6 +45,7 @@ function saveBlob(blob: Blob, fileName: string) {
 
 export default function PassportPhotoMaker() {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
+  const [isSample, setIsSample] = useState(false);
   const [photoPresetId, setPhotoPresetId] = useState(PHOTO_SIZE_PRESETS[0].id);
   const [sheetPresetId, setSheetPresetId] = useState(PRINT_SHEET_PRESETS[1].id);
   const [backgroundId, setBackgroundId] =
@@ -73,6 +79,21 @@ export default function PassportPhotoMaker() {
     () => calculateSheetLayout(sheetPreset, photoSize),
     [photoSize, sheetPreset],
   );
+
+  useEffect(() => {
+    let active = true;
+    createSampleImage()
+      .then((sample) => {
+        if (active && loadSequenceRef.current === 0) {
+          setImage(sample);
+          setIsSample(true);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!image) {
@@ -144,6 +165,7 @@ export default function PassportPhotoMaker() {
       const nextImage = await loadImage(file);
       if (loadSequenceRef.current === loadId) {
         setImage(nextImage);
+        setIsSample(false);
         setCrop({ x: 0, y: 0, zoom: 1 });
       }
     } catch (loadError: unknown) {
@@ -281,6 +303,11 @@ export default function PassportPhotoMaker() {
         <span className="mt-1 text-sm text-muted">
           Use a JPG, PNG, or WebP image up to 25 MB.
         </span>
+        {isSample ? (
+          <span className="mt-1 text-sm text-muted">
+            Showing a sample picture. Choose your own photo to replace it.
+          </span>
+        ) : null}
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
