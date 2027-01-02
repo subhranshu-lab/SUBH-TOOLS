@@ -183,6 +183,10 @@ test("all page controls are reachable with visible keyboard focus and no traps",
     await page.goto(route);
     await expect(page.locator("h1").first()).toBeVisible();
 
+    if (route === "/" || route.endsWith("/photo-resizer") || route.endsWith("/signature-resizer")) {
+      await expect(page.getByRole("button", { name: "Download JPEG" })).toBeEnabled();
+    }
+
     if (route.endsWith("/photo-resizer") || route.endsWith("/signature-resizer")) {
       await expect(page.getByRole("status").filter({ hasText: "Fits" }).first()).toBeVisible();
     }
