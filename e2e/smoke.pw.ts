@@ -51,6 +51,82 @@ test("home page loads", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Footer navigation" })).toBeVisible();
 });
 
+test("install app shows browser-specific instructions and supports dismissal", async ({ page }) => {
+  const browserCases = [
+    {
+      userAgent:
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+      instructions: "Tap the Share button, then Add to Home Screen.",
+    },
+    {
+      userAgent:
+        "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+      instructions:
+        "Open the browser menu (three dots), then tap Install app or Add to Home screen.",
+    },
+    {
+      userAgent:
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      instructions: "Open your browser menu and look for Install or Add to Home Screen.",
+    },
+  ];
+
+  await page.goto("/");
+  const installButton = page.getByRole("button", { name: "Install app" });
+  const instructions = page.locator("#install-app-instructions");
+  await expect(installButton).toBeVisible();
+
+  for (const browserCase of browserCases) {
+    await page.evaluate((userAgent) => {
+      Object.defineProperty(navigator, "userAgent", { configurable: true, value: userAgent });
+    }, browserCase.userAgent);
+
+    await installButton.click();
+    await expect(instructions).toHaveText(browserCase.instructions);
+    await installButton.click();
+    await expect(instructions).toHaveCount(0);
+
+    await installButton.click();
+    await expect(instructions).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(instructions).toHaveCount(0);
+
+    await installButton.click();
+    await expect(instructions).toBeVisible();
+    await page.getByRole("heading", { name: /fit the form/ }).click();
+    await expect(instructions).toHaveCount(0);
+  }
+
+  await page.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+  await expect(installButton).toHaveCount(0);
+});
+
+test("install app uses the browser install prompt when available", async ({ page }) => {
+  await page.goto("/");
+  const installButton = page.getByRole("button", { name: "Install app" });
+  await expect(installButton).toBeVisible();
+
+  const eventWasHandled = await page.evaluate(() => {
+    const event = new Event("beforeinstallprompt", { cancelable: true });
+    Object.defineProperty(event, "prompt", {
+      value: () => {
+        document.documentElement.dataset.installPrompt = "opened";
+        return Promise.resolve();
+      },
+    });
+    Object.defineProperty(event, "userChoice", {
+      value: Promise.resolve({ outcome: "accepted" }),
+    });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  });
+  expect(eventWasHandled).toBe(true);
+
+  await installButton.click();
+  await expect(page.locator("html")).toHaveAttribute("data-install-prompt", "opened");
+  await expect(page.locator("#install-app-instructions")).toHaveCount(0);
+});
+
 test("home workspace loads an exam's sizes into the photo tool", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /SSC CGL/ }).click();
