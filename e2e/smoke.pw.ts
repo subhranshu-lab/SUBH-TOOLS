@@ -101,6 +101,34 @@ test("install app shows browser-specific instructions and supports dismissal", a
   await expect(installButton).toHaveCount(0);
 });
 
+test("install app sits beside the hero action and its popover fits mobile width", async ({ page }) => {
+  await page.setViewportSize({ width: 400, height: 850 });
+  await page.goto("/");
+
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await expect(nav.getByRole("link")).toHaveCount(3);
+  await expect(nav.getByRole("button", { name: "Install app" })).toHaveCount(0);
+
+  const tryButton = page.getByRole("link", { name: "Try it now" });
+  const installButton = page.getByRole("button", { name: "Install app" });
+  const tryBounds = await tryButton.boundingBox();
+  const installBounds = await installButton.boundingBox();
+  expect(tryBounds).not.toBeNull();
+  expect(installBounds).not.toBeNull();
+  expect(installBounds!.y).toBe(tryBounds!.y);
+  expect(installBounds!.x).toBeGreaterThan(tryBounds!.x);
+  expect(installBounds!.height).toBe(tryBounds!.height);
+
+  await installButton.click();
+  const popover = page.locator("#install-app-instructions");
+  const popoverBounds = await popover.boundingBox();
+  expect(popoverBounds).not.toBeNull();
+  expect(Math.abs(popoverBounds!.x - installBounds!.x)).toBeLessThan(1);
+  expect(popoverBounds!.y).toBeGreaterThanOrEqual(installBounds!.y + installBounds!.height);
+  expect(popoverBounds!.x).toBeGreaterThanOrEqual(16);
+  expect(popoverBounds!.x + popoverBounds!.width).toBeLessThanOrEqual(384);
+});
+
 test("install app uses the browser install prompt when available", async ({ page }) => {
   await page.goto("/");
   const installButton = page.getByRole("button", { name: "Install app" });

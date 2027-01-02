@@ -1,5 +1,4 @@
 import Link from "next/link";
-import InstallApp from "./InstallApp";
 import Logo from "./Logo";
 import PageContainer from "./PageContainer";
 
@@ -27,7 +26,6 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <InstallApp />
         </nav>
       </PageContainer>
     </header>

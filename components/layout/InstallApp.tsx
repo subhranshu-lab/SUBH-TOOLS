@@ -46,7 +46,14 @@ export default function InstallApp() {
   );
   const [installed, setInstalled] = useState(true);
   const [showSteps, setShowSteps] = useState(false);
+  const [popoverMaxWidth, setPopoverMaxWidth] = useState(256);
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const updatePopoverMaxWidth = () => {
+    const buttonLeft = buttonRef.current?.getBoundingClientRect().left ?? 0;
+    setPopoverMaxWidth(Math.max(0, window.innerWidth - buttonLeft - 16));
+  };
 
   useEffect(() => {
     const standalone = isStandalone();
@@ -76,6 +83,9 @@ export default function InstallApp() {
       return;
     }
 
+    const onResize = () => {
+      updatePopoverMaxWidth();
+    };
     const onPointerDown = (event: PointerEvent) => {
       if (
         event.target instanceof Node &&
@@ -92,9 +102,11 @@ export default function InstallApp() {
 
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
     };
   }, [showSteps]);
 
@@ -109,18 +121,24 @@ export default function InstallApp() {
       await promptEvent.userChoice.catch(() => undefined);
       setPromptEvent(null);
     } else {
-      setShowSteps((open) => !open);
+      if (showSteps) {
+        setShowSteps(false);
+      } else {
+        updatePopoverMaxWidth();
+        setShowSteps(true);
+      }
     }
   };
 
   return (
     <div ref={containerRef} className="relative">
       <button
+        ref={buttonRef}
         type="button"
         onClick={install}
         aria-expanded={showSteps}
         aria-controls={showSteps ? "install-app-instructions" : undefined}
-        className="inline-flex items-center rounded-full border border-line bg-surface px-[18px] py-2 text-[15px] font-medium text-ink transition hover:-translate-y-0.5 hover:border-sage hover:bg-sage hover:text-sage-ink"
+        className="inline-flex items-center justify-center rounded-full border border-line bg-transparent px-[26px] py-[14px] text-[16px] font-medium text-ink transition hover:-translate-y-0.5 hover:bg-sage hover:text-sage-ink"
       >
         Install app
       </button>
@@ -128,7 +146,8 @@ export default function InstallApp() {
         <p
           id="install-app-instructions"
           role="status"
-          className="absolute right-0 top-full z-20 mt-2 w-64 rounded-2xl border border-line bg-surface p-4 text-[14px] text-muted shadow-[0_20px_40px_-28px_rgba(70,50,20,0.5)]"
+          style={{ maxWidth: popoverMaxWidth }}
+          className="absolute left-0 top-full z-20 mt-2 w-64 rounded-2xl border border-line bg-surface p-4 text-[14px] text-muted shadow-[0_20px_40px_-28px_rgba(70,50,20,0.5)]"
         >
           {getInstallInstructions()}
         </p>

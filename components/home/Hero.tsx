@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createSampleImage } from "@/lib/image";
+import InstallApp from "@/components/layout/InstallApp";
 
 const words = ["photo", "signature", "PDF", "passport photo"];
 const START_KB = 3200;
@@ -145,6 +146,7 @@ export default function Hero() {
           >
             Try it now
           </Link>
+          <InstallApp />
           <span className="text-[15px] text-muted">Free. No sign-up.</span>
         </div>
       </div>
