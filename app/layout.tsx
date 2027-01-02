@@ -28,6 +28,9 @@ export const metadata: Metadata = {
     template: "%s | Subh Tools",
   },
   description: "Free tools for Indian exam and job application forms.",
+  verification: {
+    google: "GEJWVpV07e9ydXFpXFG5CzMpbEDLbQ1jWyzo2tAwNpw",
+  },
 };
 
 export const viewport: Viewport = {
