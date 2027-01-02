@@ -1,4 +1,5 @@
 import Link from "next/link";
+import InstallApp from "./InstallApp";
 import Logo from "./Logo";
 import PageContainer from "./PageContainer";
 
@@ -13,7 +14,10 @@ export default function Header() {
     <header>
       <PageContainer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-[22px]">
         <Logo size="md" />
-        <nav aria-label="Main navigation" className="flex flex-wrap gap-x-[26px] gap-y-2">
+        <nav
+          aria-label="Main navigation"
+          className="flex flex-wrap items-center gap-x-[26px] gap-y-2"
+        >
           {navigation.map(({ href, label }) => (
             <Link
               key={href}
@@ -23,6 +27,7 @@ export default function Header() {
               {label}
             </Link>
           ))}
+          <InstallApp />
         </nav>
       </PageContainer>
     </header>
