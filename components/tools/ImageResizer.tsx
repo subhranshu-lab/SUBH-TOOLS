@@ -81,7 +81,7 @@ function ImageResizer({
   const [width, setWidth] = useState(String(initialPreset.width));
   const [height, setHeight] = useState(String(initialPreset.height));
   const [maxKB, setMaxKB] = useState(String(initialPreset.maxKB));
-  const [fit, setFit] = useState<ImageFit>("cover");
+  const [fit, setFit] = useState<ImageFit>(isPhoto ? "stretch" : "cover");
   const [crop, setCrop] = useState<ImageCrop>({ x: 0, y: 0, zoom: 1 });
   const [cleanBackground, setCleanBackground] = useState(false);
   const [result, setResult] = useState<ResizeToSpecResult | null>(null);

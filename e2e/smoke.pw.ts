@@ -61,6 +61,7 @@ test("home workspace loads an exam's sizes into the photo tool", async ({ page }
 
 test("photo resizer processes a 6 MB image and downloads within the limit", async ({ page }) => {
   await page.goto("/tools/photo-resizer");
+  await expect(page.getByRole("combobox", { name: "Fit" })).toHaveValue("stretch");
   await page.getByRole("button", { name: "Choose image" }).setInputFiles({
     name: "large-photo.jpg",
     mimeType: "image/jpeg",
@@ -192,6 +193,12 @@ test("all page controls are reachable with visible keyboard focus and no traps",
 
     if (route.endsWith("/photo-resizer") || route.endsWith("/signature-resizer")) {
       await expect(page.getByRole("status").filter({ hasText: "Fits" }).first()).toBeVisible();
+    }
+    if (route.includes("photo-resizer")) {
+      await page.getByRole("combobox", { name: "Fit" }).selectOption("cover");
+      await expect(
+        page.getByRole("img", { name: "Crop preview. Drag to reposition, or focus and use the arrow keys." }),
+      ).toBeVisible();
     }
     if (route === "/tools/pdf-merge") {
       await page.getByLabel("Choose PDFs or drop them here").setInputFiles([
