@@ -148,7 +148,7 @@ export default function ImageKbConverter() {
 
   const controls = (
     <>
-      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
+      <p className="w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink text-sm">
         Your files never leave your device. Images are converted in this browser.
       </p>
       <label className="flex min-h-24 max-w-xl cursor-pointer flex-col justify-center rounded-[20px] border border-dashed border-line bg-surface px-4 py-4 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
@@ -182,7 +182,7 @@ export default function ImageKbConverter() {
             setResult(null);
           }}
           disabled={isConverting}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         >
           {outputFormats.map((item) => (
             <option key={item.mimeType} value={item.mimeType}>

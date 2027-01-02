@@ -109,7 +109,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="home-title"
-      className="grid items-center gap-10 pb-16 pt-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-14 md:pb-24 md:pt-10"
+      className="grid items-center gap-10 pb-14 pt-5 min-[881px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] min-[881px]:gap-14 min-[881px]:pb-[84px] min-[881px]:pt-10"
     >
       <div>
         <h1
@@ -133,15 +133,15 @@ export default function Hero() {
           </span>{" "}
           fit the form.
         </h1>
-        <p className="mt-6 max-w-[42ch] text-lg text-muted">
+        <p className="mb-0 mt-[22px] max-w-[42ch] text-[18px] text-muted">
           Resize photos and signatures, merge PDFs and make passport photos for
           exam and job forms. It all runs on your device, so nothing is
           uploaded.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="mt-[30px] flex flex-wrap items-center gap-x-[18px] gap-y-3">
           <Link
             href="#try"
-            className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 text-base font-medium text-background transition hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-accent bg-accent px-[26px] py-[14px] text-[16px] font-medium text-background transition hover:-translate-y-0.5"
           >
             Try it now
           </Link>
@@ -150,11 +150,11 @@ export default function Hero() {
       </div>
 
       <div
-        className="anim-rise rounded-[28px] border border-line bg-surface p-6 shadow-[0_30px_60px_-38px_rgba(70,50,20,0.45)]"
+        className="anim-rise rounded-[28px] border border-line bg-surface p-[26px] shadow-[0_30px_60px_-38px_rgba(70,50,20,0.45)]"
         role="img"
         aria-label="Example: a photo shrinks from 3.2 megabytes to 48 kilobytes to fit a 50 kilobyte form limit."
       >
-        <div className="mb-5 flex items-center gap-4">
+        <div className="mb-[22px] flex items-center gap-[18px]">
           <canvas
             ref={canvasRef}
             width={240}
@@ -162,25 +162,25 @@ export default function Hero() {
             aria-hidden="true"
             className="h-auto w-24 shrink-0 rounded-[14px] bg-band"
           />
-          <div>
-            <p className="text-sm text-muted">Pixels</p>
-            <p
+          <div className="text-[14px] text-muted">
+            Pixels
+            <b
               ref={pixelsRef}
-              className="text-[19px] font-semibold tabular-nums"
+              className="block text-[19px] font-semibold tabular-nums text-ink"
             >
               200 × 230
-            </p>
+            </b>
           </div>
         </div>
         <p
           ref={sizeRef}
-          className="font-heading text-[clamp(48px,7vw,68px)] font-medium leading-none tracking-tight tabular-nums"
+          className="mb-[14px] mt-[2px] font-heading text-[clamp(48px,7vw,68px)] font-medium leading-none tracking-[-0.02em] tabular-nums"
         >
           48 KB
         </p>
         <div
           ref={barWrapRef}
-          className="mt-4 h-2.5 overflow-hidden rounded-full bg-band"
+          className="h-2.5 overflow-hidden rounded-full bg-band"
         >
           <span
             ref={barRef}
@@ -192,7 +192,7 @@ export default function Hero() {
           <span>Form limit {LIMIT_KB} KB</span>
           <span
             ref={tagRef}
-            className="rounded-full px-3 py-1 text-[13px] font-semibold"
+            className="inline-block rounded-full px-[13px] py-[5px] text-[13px] font-semibold"
             style={{
               backgroundColor: "var(--ok-bg)",
               color: "var(--ok)",

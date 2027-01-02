@@ -111,7 +111,7 @@ export default function HomeWorkspace() {
         id="try"
         ref={workspaceRef}
         aria-labelledby="try-title"
-        className="scroll-mt-4 bg-band py-14 md:py-[72px]"
+        className="scroll-mt-4 bg-band py-[72px]"
       >
         <PageContainer>
           <h2
@@ -120,7 +120,7 @@ export default function HomeWorkspace() {
           >
             Try it on your own file
           </h2>
-          <p className="mt-3 max-w-[56ch] text-muted">
+          <p className="mb-0 mt-[10px] max-w-[56ch] text-muted">
             Each tool opens with a sample so you can see it work. Choose your own
             file and the result updates as you change the numbers.
           </p>
@@ -134,7 +134,7 @@ export default function HomeWorkspace() {
             <span
               ref={indicatorRef}
               aria-hidden="true"
-              className="absolute bottom-[5px] top-[5px] left-0 w-0 rounded-full bg-sage transition-[transform,width] duration-300 ease-out"
+              className="absolute bottom-[5px] top-[5px] left-0 w-0 rounded-full bg-sage transition-[transform,width] duration-[350ms] ease-[cubic-bezier(.2,.7,.2,1)]"
             />
             {tabs.map((item) => (
               <button
@@ -158,7 +158,7 @@ export default function HomeWorkspace() {
             id="tool-panel"
             role="tabpanel"
             aria-labelledby={`tab-${tool}`}
-            className="mt-6 rounded-[26px] border border-line bg-surface p-5 sm:p-8"
+            className="mt-[26px] rounded-[26px] border border-line bg-surface p-[clamp(18px,3vw,34px)]"
           >
             <EmbeddedProvider value={true}>
               <ActiveTool tool={tool} exam={exam} />
@@ -167,7 +167,7 @@ export default function HomeWorkspace() {
         </PageContainer>
       </section>
 
-      <section aria-labelledby="exams-title" className="py-14 md:py-[72px]">
+      <section aria-labelledby="exams-title" className="pb-10 pt-[72px]">
         <PageContainer>
           <h2
             id="exams-title"
@@ -175,22 +175,22 @@ export default function HomeWorkspace() {
           >
             Starting from an exam?
           </h2>
-          <p className="mt-3 max-w-[56ch] text-muted">
+          <p className="mb-0 mt-[10px] max-w-[56ch] text-muted">
             Pick yours and the photo tool opens with that form&apos;s sizes. These
             numbers are examples until each one is checked against its official
             notification.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-3">
+          <ul className="mt-[22px] flex flex-wrap gap-3">
             {exams.map((spec) => (
               <li key={spec.slug}>
                 <button
                   type="button"
                   onClick={() => loadExam(spec)}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-surface px-5 text-base font-medium transition hover:-translate-y-0.5 hover:border-sage hover:bg-sage hover:text-sage-ink"
+                  className="inline-flex items-center rounded-full border border-line bg-surface px-[22px] py-3 text-[16px] font-medium transition hover:-translate-y-0.5 hover:border-sage hover:bg-sage hover:text-sage-ink [&:hover_small]:text-sage-ink"
                 >
                   {spec.shortName}
                   {spec.photo && (
-                    <small className="text-[13px] font-normal text-muted">
+                    <small className="ml-2 text-[13px] font-normal text-muted">
                       {spec.photo.maxKB} KB
                     </small>
                   )}
@@ -204,7 +204,7 @@ export default function HomeWorkspace() {
       <div
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed bottom-6 left-1/2 z-40 max-w-[calc(100%-32px)] -translate-x-1/2 rounded-full bg-accent px-5 py-3 text-center text-[15px] text-background transition duration-300 ${
+        className={`pointer-events-none fixed bottom-[22px] left-1/2 z-40 max-w-[calc(100%-32px)] -translate-x-1/2 rounded-full bg-accent px-5 py-3 text-center text-[15px] text-background transition duration-300 ${
           toast ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
         }`}
       >

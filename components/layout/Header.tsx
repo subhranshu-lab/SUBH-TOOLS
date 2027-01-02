@@ -11,9 +11,9 @@ const navigation = [
 export default function Header() {
   return (
     <header>
-      <PageContainer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5">
+      <PageContainer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-[22px]">
         <Logo size="md" />
-        <nav aria-label="Main navigation" className="flex flex-wrap gap-x-7 gap-y-2">
+        <nav aria-label="Main navigation" className="flex flex-wrap gap-x-[26px] gap-y-2">
           {navigation.map(({ href, label }) => (
             <Link
               key={href}

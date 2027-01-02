@@ -33,17 +33,15 @@ export default function ToolLayout({
 
   if (embedded) {
     return (
-      <div className="anim-rise">
-        <h3 className="font-heading text-3xl font-medium leading-tight tracking-tight">
-          {title}
-        </h3>
-        <p className="mt-1 max-w-2xl text-base text-muted">{intro}</p>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]">
-          <div className="min-w-0 space-y-6">{controls}</div>
-          <div className="min-w-0 space-y-4 rounded-[20px] bg-background p-5">
-            {result}
-          </div>
+      <div className="anim-rise grid items-start gap-[26px] min-[821px]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] min-[821px]:gap-9">
+        <div className="flex min-w-0 flex-col gap-[18px]">
+          <h3 className="font-heading text-[30px] font-medium leading-[1.1] tracking-[-0.01em]">
+            {title}
+          </h3>
+          <p className="-mt-2 text-muted">{intro}</p>
+          {controls}
         </div>
+        <div className="min-w-0 rounded-[20px] bg-background p-5">{result}</div>
       </div>
     );
   }

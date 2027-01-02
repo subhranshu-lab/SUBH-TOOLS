@@ -130,7 +130,7 @@ input[type="range"] {
 .checkerboard {
   background-color: var(--band);
   background-image: none;
-  border-radius: 18px;
+  border-radius: 14px;
   border-color: transparent;
 }
 

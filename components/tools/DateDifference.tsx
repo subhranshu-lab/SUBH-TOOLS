@@ -40,7 +40,7 @@ export default function DateDifference() {
           type="date"
           value={firstDate}
           onChange={(event) => setFirstDate(event.target.value)}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         />
       </label>
       <label className="block max-w-sm">
@@ -51,7 +51,7 @@ export default function DateDifference() {
           type="date"
           value={secondDate}
           onChange={(event) => setSecondDate(event.target.value)}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         />
       </label>
       <p className="text-sm text-muted">

@@ -150,7 +150,7 @@ export default function PdfMerge() {
 
   const controls = (
     <>
-      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
+      <p className="w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink text-sm">
         Your files never leave your device. PDFs are processed in this browser.
       </p>
 

@@ -133,7 +133,7 @@ export default function PdfCompress({
 
   const controls = (
     <>
-      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
+      <p className="w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink text-sm">
         Your files never leave your device. PDFs are processed in this browser.
       </p>
 
@@ -217,7 +217,7 @@ export default function PdfCompress({
             value={targetKB}
             onChange={(event) => setTargetKB(event.target.value)}
             disabled={isCompressing}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink disabled:opacity-50"
+            className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink disabled:opacity-50"
           />
         </label>
       </div>
@@ -230,7 +230,7 @@ export default function PdfCompress({
           value={qualityFloor}
           onChange={(event) => setQualityFloor(Number(event.target.value))}
           disabled={isCompressing}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink disabled:opacity-50"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink disabled:opacity-50"
         >
           {qualityFloors.map(({ value, label }) => (
             <option key={value} value={value}>

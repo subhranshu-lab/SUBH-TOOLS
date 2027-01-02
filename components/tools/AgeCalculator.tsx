@@ -90,7 +90,7 @@ export default function AgeCalculator({
           type="date"
           value={dateOfBirth}
           onChange={(event) => setDateOfBirth(event.target.value)}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         />
       </label>
 
@@ -102,7 +102,7 @@ export default function AgeCalculator({
           type="date"
           value={ageAsOn}
           onChange={(event) => setAgeAsOn(event.target.value)}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         />
       </label>
 
@@ -118,7 +118,7 @@ export default function AgeCalculator({
             inputMode="numeric"
             value={minimumAge}
             onChange={(event) => setMinimumAge(event.target.value)}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+            className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
           />
         </label>
         <label>
@@ -132,7 +132,7 @@ export default function AgeCalculator({
             inputMode="numeric"
             value={maximumAge}
             onChange={(event) => setMaximumAge(event.target.value)}
-            className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+            className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
           />
         </label>
       </div>
@@ -148,11 +148,11 @@ export default function AgeCalculator({
           inputMode="numeric"
           value={relaxationYears}
           onChange={(event) => setRelaxationYears(event.target.value)}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         />
       </label>
 
-      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm text-muted">
+      <p className="w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink text-sm text-muted">
         Relaxation depends on your category and the exam notification.
       </p>
     </>

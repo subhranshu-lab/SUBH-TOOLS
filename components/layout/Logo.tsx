@@ -8,7 +8,7 @@ type LogoProps = {
 
 const sizes = {
   sm: { mark: 28, text: "text-xl" },
-  md: { mark: 36, text: "text-[26px]" },
+  md: { mark: 36, text: "text-[28px]" },
   lg: { mark: 56, text: "text-4xl" },
 } as const;
 

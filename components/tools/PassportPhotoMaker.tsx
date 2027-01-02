@@ -282,7 +282,7 @@ export default function PassportPhotoMaker() {
 
   const controls = (
     <>
-      <p className="rounded-xl border border-line bg-surface px-3 py-2 text-sm">
+      <p className="w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink text-sm">
         Your files never leave your device. Photos are processed in this browser.
       </p>
 
@@ -324,7 +324,7 @@ export default function PassportPhotoMaker() {
         <select
           value={photoPresetId}
           onChange={(event) => setPhotoPresetId(event.target.value)}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         >
           {PHOTO_SIZE_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
@@ -341,7 +341,7 @@ export default function PassportPhotoMaker() {
         <select
           value={sheetPresetId}
           onChange={(event) => setSheetPresetId(event.target.value)}
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         >
           {PRINT_SHEET_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
@@ -360,7 +360,7 @@ export default function PassportPhotoMaker() {
           onChange={(event) =>
             setBackgroundId(event.target.value as PhotoBackgroundId)
           }
-          className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-ink"
+          className="w-full w-full min-w-0 rounded-xl border border-line bg-background px-[13px] py-[11px] text-[16px] font-medium tabular-nums text-ink"
         >
           {PHOTO_BACKGROUNDS.map((option) => (
             <option key={option.id} value={option.id}>
