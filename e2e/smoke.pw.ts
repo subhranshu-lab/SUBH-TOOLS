@@ -61,7 +61,7 @@ test("home workspace loads an exam's sizes into the photo tool", async ({ page }
 
 test("photo resizer processes a 6 MB image and downloads within the limit", async ({ page }) => {
   await page.goto("/tools/photo-resizer");
-  await page.getByLabel("Choose a photo or drop it here").setInputFiles({
+  await page.getByRole("button", { name: "Choose image" }).setInputFiles({
     name: "large-photo.jpg",
     mimeType: "image/jpeg",
     buffer: await makeJpegFile(6 * 1024 * 1024),
@@ -128,13 +128,16 @@ test("corrupted PDFs and renamed non-images show friendly errors", async ({ page
   await expect(page.getByRole("alert").filter({ hasText: "invalid or damaged" })).toBeVisible();
 
   await page.goto("/tools/photo-resizer");
-  await page.getByLabel("Choose a photo or drop it here").setInputFiles({
+  await page.getByRole("button", { name: "Choose image" }).setInputFiles({
     name: "notes.jpg",
     mimeType: "image/jpeg",
     buffer: Buffer.from("plain text, renamed as an image"),
   });
   await expect(page.getByRole("alert").filter({ hasText: "This image could not be opened" })).toBeVisible();
-  await page.getByRole("button", { name: /200 × 230 px/ }).click();
+  await page
+    .getByLabel("Load an exam's sizes (examples)")
+    .selectOption({ label: "100 × 120 px · 20 KB (example)" });
+  await expect(page.getByRole("spinbutton", { name: "Width px" })).toHaveValue("100");
   await expect(page.getByRole("heading", { name: "Resize photo" })).toBeVisible();
   expect(pageErrors).toEqual([]);
 });

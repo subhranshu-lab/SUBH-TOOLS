@@ -259,7 +259,7 @@ function ImageResizer({
     event.currentTarget.value = "";
   };
 
-  const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     setIsDraggingFile(false);
     void handleFile(event.dataTransfer.files[0]);
@@ -357,7 +357,7 @@ function ImageResizer({
 
       <label className="flex min-w-0 flex-col gap-[7px] text-[13px] font-medium text-muted">
         <span>
-          Load an exam's sizes (examples)
+          Load an exam&apos;s sizes (examples)
         </span>
         <select
           value={selectedPreset?.id ?? ""}
